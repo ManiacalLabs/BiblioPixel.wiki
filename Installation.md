@@ -10,11 +10,11 @@ The easiest way to acquire BiblioPixel is using [pip](http://pip.readthedocs.org
 pip install BiblioPixel
 ```
 
-This will automatically install the entire package and make it available to import from anywhere in python. However, this will not get you any example or testing scripts. Download from [[GitHub]] to obtain all the extras.
+This will automatically install the entire package and make it available to import from anywhere in python. However, this will not get you any example or testing scripts. Download from [GitHub](https://github.com/ManiacalLabs/BiblioPixel/archive/master.zip) to obtain all the extras.
 
 ## Manual Installation
 
-Download the source package from [[GitHub]] and unzip the contents. Inside of the package directory run the command:
+Download the source package from [GitHub](https://github.com/ManiacalLabs/BiblioPixel/archive/master.zip) and unzip the contents. Inside of the package directory run the command:
 
 ```
 python setup.py install
