@@ -2,7 +2,7 @@
 
 LEDMatrix provides methods to control a matrix of pixels, currently with the assumption that the matrix is built from a single, continuous run of 1-dimensional LED strips. See [[Coordinate Mapping|Display-Setup#coordinate-mapping]] for more details. It inherits from [[LEDBase]] and provides all of its public methods and properties.  LEDMatrix actually lives at bibliopixel.led.LEDMatrix but can be accessed at bibiliopixel.LEDMatrix for convenience. 
 
-#### \_\_init\_\_(driver, width = 0, height = 0, coordMap = None, rotation = MatrixRotation.ROTATE_0, vert_flip = False, serpentine = True)
+#### \_\_init\_\_(driver, width = 0, height = 0, coordMap = None, rotation = MatrixRotation.ROTATE_0, vert_flip = False, serpentine = True, threadedUpdate = False)
 
 - **driver** - A driver class that inherits from bibliopixel.drivers.[[DriverBase]]. See the [[Drivers]] page for more info.
 - **width** - width (x-axis) of the matrix. If width *and* height are omitted, it will try to calculate the value from [[driver.numLEDs|DriverBase#numleds]] by assuming it is perfectly square.
@@ -11,6 +11,7 @@ LEDMatrix provides methods to control a matrix of pixels, currently with the ass
 - **rotation** - Amount to rotate matrix coordinate map by in order for coordinate (0,0) to be the Top-Left corner of the display. See [[Matrix Orientation|Display-Setup#matrix-orientation]] for more details.
 - **vert_flip** - True to flip the matrix coordinate map on the y-axis. See [[Matrix Orientation|Display-Setup#matrix-orientation]] for more details.
 - **serpentine** - If True, the [[coordinate map|Display-Setup#coordinate-mapping]] with follow a serpentine patter. Otherwise, each row index will restart at the left side of the matrix.
+- **threadedUpdate** - Display updates will run in background thread if True. Defaults to False.
 
 #### set(x, y, color)
 
@@ -182,4 +183,3 @@ Height of the display matrix
 #### matrix_map
 
 Generated or provided coordinate map. See [[Coordinate Mapping|Display-Setup#coordinate-mapping]] for more details.
-
