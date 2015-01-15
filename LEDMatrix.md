@@ -4,7 +4,7 @@ LEDMatrix provides methods to control a matrix of pixels, currently with the ass
 
 #### \_\_init\_\_(driver, width = 0, height = 0, coordMap = None, rotation = MatrixRotation.ROTATE_0, vert_flip = False, serpentine = True, threadedUpdate = False)
 
-- **driver** - A driver class that inherits from bibliopixel.drivers.[[DriverBase]]. See the [[Drivers]] page for more info.
+- **driver** - A driver class or list of driver classes that inherit from bibliopixel.drivers.[[DriverBase]]. See the [[Drivers]] page for more info.
 - **width** - width (x-axis) of the matrix. If width *and* height are omitted, it will try to calculate the value from [[driver.numLEDs|DriverBase#numleds]] by assuming it is perfectly square.
 - **height** - height (y-axis) of the matrix. If width *and* height are omitted, it will try to calculate the value from [[driver.numLEDs|DriverBase#numleds]] by assuming it is perfectly square.
 - **coordMap** - To be used if the matrix is not arranged in a standard pattern to provide a map from (x,y) coordinates to strip index. See [[Coordinate Mapping|Display-Setup#coordinate-mapping]] for more details.
