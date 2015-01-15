@@ -2,9 +2,10 @@
 
 LEDBase provides the framework on which the [[LEDStrip]] and [[LEDMatrix]] classes build. It cannot be used directly by itself. This is here to document the methods it provides for the classes built upon it and for anyone wanting to build upon it directly. LEDBase actually lives at bibliopixel.led.LEDBase but can be accessed at bibiliopixel.LEDBase for convenience. 
 
-#### \_\_init\_\_(driver)
+#### \_\_init\_\_(driver, threadedUpdate)
 
 - **driver** - A driver class that inherits from bibliopixel.drivers.[[DriverBase]]. See the [[Drivers]] page for more info.
+- **threadedUpdate** - Display updates will run in background thread if True
 
 #### \_get_base(pixel)
 
