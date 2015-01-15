@@ -2,9 +2,10 @@
 
 LEDStrip provides methods to control a single, 1-dimensional LED strip. It inherits from [[LEDBase]] and provides all of its public methods and properties.  LEDStrip actually lives at bibliopixel.led.LEDStrip but can be accessed at bibiliopixel.LEDStrip for convenience. 
 
-#### \_\_init\_\_(driver)
+#### \_\_init\_\_(driver, threadedUpdate)
 
 - **driver** - A driver class that inherits from bibliopixel.drivers.[[DriverBase]]. See the [[Drivers]] page for more info.
+- **threadedUpdate** - Display updates will run in background thread if True. Defaults to False.
 
 #### set(pixel, color)
 
