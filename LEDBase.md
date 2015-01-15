@@ -4,7 +4,7 @@ LEDBase provides the framework on which the [[LEDStrip]] and [[LEDMatrix]] class
 
 #### \_\_init\_\_(driver, threadedUpdate)
 
-- **driver** - A driver class that inherits from bibliopixel.drivers.[[DriverBase]]. See the [[Drivers]] page for more info.
+- **driver** - A driver class or list of driver classes that inherit from bibliopixel.drivers.[[DriverBase]]. See the [[Drivers]] page for more info.
 - **threadedUpdate** - Display updates will run in background thread if True
 
 #### \_get_base(pixel)
