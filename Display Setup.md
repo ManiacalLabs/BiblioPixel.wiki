@@ -61,6 +61,30 @@ led = LEDMatrix(driver, width = 6, height = 6, coordMap = coords)
 
 If rotation or flip parameters are supplied, those transforms will also be applied to a supplied coordMap.
 
+To ease this process a bit, we've added the MultiMapBuilder class and mapGen function. mapGen() will automatically generate a coordinate map based on the given width, height, and orientation. MultiMapBuilder takes these coordinate maps and merges them together into a single coordinate map, automatically increasing the index values. 
+
+```python
+from bibliopixel.led import *
+build = MultiMapBuilder()
+build.addRow(mapGen(4,4), mapGen(4,4))
+build.addRow(mapGen(8,4))
+
+led = LEDMatrix(driver, width = 8, height = 8, coordMap = build.map)
+```
+
+The above code represents two 4x4 matrices in the top row and a single 4x8 matrix on the bottom, comprising a single 8x8 matrix. See the generated matrix map below and note that indices do not represent a normal 8x8 layout, but instead divided into 3 connected segments (it has been formatted to accentuate this).
+
+```python
+[[0, 1, 2, 3,       16, 17, 18, 19], 
+ [7, 6, 5, 4,       23, 22, 21, 20], 
+ [8, 9, 10, 11,     24, 25, 26, 27], 
+ [15, 14, 13, 12,   31, 30, 29, 28], 
+
+ [32, 33, 34, 35, 36, 37, 38, 39], 
+ [47, 46, 45, 44, 43, 42, 41, 40], 
+ [48, 49, 50, 51, 52, 53, 54, 55], 
+ [63, 62, 61, 60, 59, 58, 57, 56]]
+```
 
 # Matrix Orientation
 
