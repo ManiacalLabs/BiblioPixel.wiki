@@ -4,7 +4,7 @@ LEDStrip provides methods to control a single, 1-dimensional LED strip. It inher
 
 #### \_\_init\_\_(driver, threadedUpdate)
 
-- **driver** - A driver class that inherits from bibliopixel.drivers.[[DriverBase]]. See the [[Drivers]] page for more info.
+- **driver** - A driver class or list of driver classes that inherit from bibliopixel.drivers.[[DriverBase]]. See the [[Drivers]] page for more info.
 - **threadedUpdate** - Display updates will run in background thread if True. Defaults to False.
 
 #### set(pixel, color)
