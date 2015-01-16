@@ -61,6 +61,8 @@ led = LEDMatrix(driver, width = 6, height = 6, coordMap = coords)
 
 If rotation or flip parameters are supplied, those transforms will also be applied to a supplied coordMap.
 
+# MultiMapBuilder and mapGen
+
 To ease this process a bit, we've added the MultiMapBuilder class and mapGen function. mapGen() will automatically generate a coordinate map based on the given width, height, and orientation. MultiMapBuilder takes these coordinate maps and merges them together into a single coordinate map, automatically increasing the index values. 
 
 ```python
