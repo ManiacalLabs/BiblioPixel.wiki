@@ -5,7 +5,18 @@ This was problematic when using multiple devices like the [AllPixel](http://mani
 [[DriverSerial]] now includes an optional parameter that allows specifying a unique 8-bit device ID, making it possible to differentiate between 256 different devices. But first, the IDs must be set. To do so, use the included [DeviceIDManager.py](https://github.com/ManiacalLabs/BiblioPixel/blob/master/DeviceIDManager.py) script which will both display the current device ID and allow it to be changed:
 
 ```python
+> python DeviceIDManager.py
+Press Ctrl+C any time to exit.
 
+Connect just one Serial device (AllPixel) and press enter...
+Device ID of COM5: 1
+Input new ID (enter to skip): 16
+Device ID set to: 16
+
+Connect just one Serial device (AllPixel) and press enter...
+Device ID of COM7: 0
+Input new ID (enter to skip): 32
+Device ID set to: 32
 ```
 
 Once you have set the device IDs, simply provide it to [[DriverSerial]] in the init parameters:
