@@ -22,6 +22,7 @@
 * [[LEDMatrix]]
 * [[LEDStrip]]
 * [[Multiple Driver Support]]
+* [[Threaded Updates]]
 
 ###### Colors
 * [[Colors Module]]
