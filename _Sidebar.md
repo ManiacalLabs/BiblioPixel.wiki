@@ -8,6 +8,7 @@
 * [[DriverBase]]
 * [[DriverDummy]]
 * [[DriverImageSequence]]
+* [[DriverHue]]
 * [[DriverLPD8806]]
 * [[DriverNetwork]]
     * [[NetworkReceiver]] 
