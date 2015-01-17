@@ -12,6 +12,7 @@
 * [[DriverNetwork]]
     * [[NetworkReceiver]] 
 * [[DriverSerial]]
+    * [[Device ID]]
 * [[DriverSPIBase]]
 * [[DriverVisualizer]]
 * [[DriverWS2801]]
@@ -20,6 +21,7 @@
 * [[LEDBase]]
 * [[LEDMatrix]]
 * [[LEDStrip]]
+* [[Multiple Driver Support]]
 
 ###### Colors
 * [[Colors Module]]
