@@ -23,7 +23,7 @@ The driver update() method is automatically called by the update() method of [[L
 
 - **brightness** - 8-bit (0-255) brightness value.
 
-This method only need be implemented by new drivers if it is for a device that supports brightness control in hardware. If it is implemented, the method must return true to inform [[LEDStrip]] or [[LEDMatrix]] that brightness control has been passed off to the driver. When [setMasterBrightness](LEDBase#setmasterbrightnessbright) is called on [[LEDStrip]] or [[LEDMatrix]], it will first check if the driver supports it and, if not, will fall back to scaling colors internally.44
+This method only need be implemented by new drivers if it is for a device that supports brightness control in hardware. If it is implemented, the method must return true to inform [[LEDStrip]] or [[LEDMatrix]] that brightness control has been passed off to the driver. When [setMasterBrightness](LEDBase#setmasterbrightnessbright) is called on [[LEDStrip]] or [[LEDMatrix]], it will first check if the driver supports it and, if not, will fall back to scaling colors internally.
 
 
 #### \_fixData(data)
