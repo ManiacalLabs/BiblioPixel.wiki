@@ -2,7 +2,7 @@ As of v1.1.0, BiblioPixel supports multiple separate output drivers to be used w
 
 Note, however, that using multiple drivers as a single display with [[LEDMatrix]] requires some more advanced coordinate mapping that cannot be handled automatically as it depends on the physical layout of the display. See more details in the [[MultiMapBuilder and mapGen|Display-Setup#multimapbuilder-and-mapgen]] section.
 
-To take advantage of this feature, each AllPixel needs to be assigned a DeviceID. See the [[DeviceID|Device-ID]] section for info on how to use the DeviceIDManager script to assign Device IDs.
+To take advantage of this feature, each AllPixel needs to be assigned a DeviceID. See the [[DeviceID|Device-ID]] section for info on how to use the DeviceIDManager script.
 
 When using LEDStrip, it's simple. If you have two lengths of LEDs, each with 100 pixels, and each hooked up to their own driver, the second strand would be addressed at an offset of 100, instead of starting back at 0. For example:
 
