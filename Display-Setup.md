@@ -150,12 +150,12 @@ To aid in the process, match what your display looks like running MatrixCalibrat
 
 <table>
  <tr>
-  <td>[[img/0.gif]]<br/>rotation = MatrixRotation.ROTATE_0</td>
-  <td>[[img/270.gif]]<br/>rotation = MatrixRotation.ROTATE_90</td>
+  <td>[[img/0_noflip.gif]]<br/>rotation = MatrixRotation.ROTATE_0</td>
+  <td>[[img/270_noflip.gif]]<br/>rotation = MatrixRotation.ROTATE_90</td>
  <tr>
  </tr>
-  <td>[[img/180.gif]]<br/>rotation = MatrixRotation.ROTATE_180</td>
-  <td>[[img/90.gif]]<br/>rotation = MatrixRotation.ROTATE_270</td>
+  <td>[[img/180_noflip.gif]]<br/>rotation = MatrixRotation.ROTATE_180</td>
+  <td>[[img/90_noflip.gif]]<br/>rotation = MatrixRotation.ROTATE_270</td>
  </tr>
  <tr>
   <td>[[img/0_flip.gif]]<br/>rotation = MatrixRotation.ROTATE_0, vert_flip = True</td>
