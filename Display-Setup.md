@@ -123,11 +123,11 @@ anim.run()
 
 If the display is physically oriented correctly, you should see an animation starting from the top left and the colored lines should be vertical, like this:
 
-[[img/0.gif]]
+[[img/0_noflip.gif]]
 
 But if, for example, you saw this:
 
-[[img/270.gif]]
+[[img/270_noflip.gif]]
 
 The display needs to be rotated 90&deg; clockwise, so the [[LEDMatrix]] instance needs to be configured like this:
 
