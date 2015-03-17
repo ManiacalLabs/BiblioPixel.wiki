@@ -2,7 +2,7 @@
 
 DriverImageSequence is a crude driver, designed primarily for the creation of this documentation. It is in a "good enough" state now and will likely be updated in the future if the need presents itself.
 
-Its main purpose to to output each generated frame to an image file on disk. If desired, the sequence of images can then be processed into an animated GIF with a tool like ImageMagick. There is preservation of the timing between each frame since it, currently, does not output directly to a GIF, only separate PNG files.
+Its main purpose to to output each generated frame to an image file on disk. If desired, the sequence of images can then be processed into an animated GIF with a tool like ImageMagick. There is no preservation of the timing between each frame since it, currently, does not output directly to a GIF, only separate PNG files.
 
 #### \_\_init\_\_(num = 0, width = 0, height = 0, pixelSize = 10)
 
