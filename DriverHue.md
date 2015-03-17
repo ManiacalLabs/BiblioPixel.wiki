@@ -9,7 +9,7 @@ DriverHue is for controlling devices in the [Philips Hue](http://www2.meethue.co
 - **nameMap** - An optional list of names that correspond to the set names of each light device. Useful for setting the order of the lights within the "display". By default, DriverHue uses whatever order is returned from the Hue bridge.
 
 
-#### ssetTransitionTime(time):
+#### setTransitionTime(time):
 
 - **time** - Float value representing the number of seconds over which to transition from one color to the next when setting a device's color.
 
