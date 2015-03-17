@@ -1,5 +1,3 @@
-**Complete this page once files have been submitted to GitHub/PyPi.**
-
 With either installation method, it is recommended (but not necessary) to use [virtualenv](http://docs.python-guide.org/en/latest/dev/virtualenvs/) to isolate the installation.
 
 ## Easy Installation
