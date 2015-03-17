@@ -195,7 +195,7 @@ anim.run()
 
 It should display something like this:
 
-[[img/0.gif]]
+[[img/0_noflip.gif]]
 
 
 For [[LEDStrip]] run the following test code.
