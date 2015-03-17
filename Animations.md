@@ -1,6 +1,6 @@
 # Module _animation_
 
-The animation module provides base classes upon which to build custom animation routines. Animations built from these classes can be run with only two lines of code an continue running based on a wide array of options. For example:
+The animation module provides base classes upon which to build custom animation routines. Animations built from these classes can be run with only two lines of code and continue running based on a wide array of options. For example:
 
 ```python
 anim = StripChannelTest(led)
