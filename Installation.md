@@ -24,12 +24,11 @@ The source package also includes the following example/test scripts in the root 
 
 * matrix_setup.py - For the [[Display Setup]] process with a matrix display.
 * strip_setup.py - For the [[Display Setup]] process with a strip display.
-* matrix_example.py - Some examples for matrix displays.
-* strip_example.py - Some examples for strip displays.
 * network_receiver_example.py - Example network receiver.
 * network_sender_example.py - Example network sender.
 * matrix_animations.py - A selection of animations for matrix displays.
 * strip_animations.py - A selection of animations for strip displays.
+* DeviceIDManager.py - Script for viewing and setting the device ID on the [AllPixel](http://maniacallabs.com/AllPixel)
 
 ## Requirements 
 
