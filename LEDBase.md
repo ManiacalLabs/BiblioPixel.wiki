@@ -55,7 +55,7 @@ Callable from [[LEDStrip]] and [[LEDMatrix]]. Convenience method for setting col
 - **pixel** - Integer index of pixel in the buffer array.
 - **hsv** - 8-bit HSV tuple (h,s,v)
 
-Callable from [[LEDStrip]] and [[LEDMatrix]]. Convenience method for setting color with an 8-bit [[HSV]] tuple value.
+Callable from [[LEDStrip]] and [[LEDMatrix]]. Convenience method for setting color with an 8-bit [[HSV|HSV Colors]] tuple value.
 
 
 #### setOff(pixel)
