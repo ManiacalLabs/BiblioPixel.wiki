@@ -43,6 +43,14 @@ Once SPI has been enabled, your LED strip should be connected to the PI like in 
 [[img/RPi_LEDStrip_bb.png]]
 [Click for larger view](img/RPi_LEDStrip_bb.png)
 
+On the new model Pi boards it has a 40 pin header instead of 32, but the pin numbers require are the same. 19 (MOSI) for Data and 23 (SCLK) for Clock. See the pinouts below to help find the pins you need:
+
+##### Pi A & B:
+[[img/Pi1Header.png]]
+
+##### Pi A+, B+, & 2:
+[[img/Pi2Header.png]]
+
 ## Beagle Bone Black
 
 The BBB has two SPI ports, SPI0 and SPI1. Since SPI1 is not usable at the same time as HDMI, we will only cover setup of SPI0. The official documentation for enabling SPI is here: http://elinux.org/BeagleBone_Black_Enable_SPIDEV#SPI0
