@@ -52,7 +52,11 @@ Or, to install everything at once, from the BiblioPixel package directory run:
 pip install -r requirements.txt
 ```
 
-**Note 1: Many Linux systems will already have pyserial installed! _But_ it is likely not the correct version. Upgrade to the latest version with "pip install pyserial --upgrade"**
+**Note 1: Many Linux systems will already have pyserial installed! _But_ it is likely not the correct version. Upgrade to the latest version with:**
+
+```python
+pip install pyserial --upgrade
+```
 
 **Note 2: It is always possible to install these module either direct from source or with installer packages. If you already had any of these libraries installed with pip and then install via another method, or vice-versa, then both will be installed and python may not pick up the correct version. If upgrading the module, either uninstall the original first or use the same method used to install it in the first place. Modules that came with python can be considered to have been installed using pip.**
 
