@@ -58,7 +58,7 @@ pip install -r requirements.txt
 pip install pyserial --upgrade
 ```
 
-**Note 2: It is always possible to install these module either direct from source or with installer packages. If you already had any of these libraries installed with pip and then install via another method, or vice-versa, then both will be installed and python may not pick up the correct version. If upgrading the module, either uninstall the original first or use the same method used to install it in the first place. Modules that came with python can be considered to have been installed using pip.**
+**Note 2: It is always possible to install these modules either direct from source or with installer packages. If you already had any of these libraries installed with pip and then install via another method, or vice-versa, then both will be installed and python may not pick up the correct version. If upgrading the module, either uninstall the original first or use the same method used to install it in the first place. Modules that came with python can be considered to have been installed using pip.**
 
 On Windows, pillow may require some advanced development tools to be installed. If you are having trouble installing, try these [pre-compiled binaries](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pillow).
 
