@@ -5,7 +5,8 @@ With either installation method, it is recommended (but not necessary) to use [v
 The easiest way to acquire BiblioPixel is using [pip](http://pip.readthedocs.org/en/latest/installing.html). If you don't already have pip the easiest way is to download and run [get-pip.py](https://bootstrap.pypa.io/get-pip.py). Then install BiblioPixel as follows:
 
 ```
-pip install BiblioPixel
+sudo pip install BiblioPixel
+#sudo not needed on Windows
 ```
 
 This will automatically install the entire package and make it available to import from anywhere in python. However, this will not get you any example or testing scripts. Download from [GitHub](https://github.com/ManiacalLabs/BiblioPixel/archive/master.zip) to obtain all the extras.
@@ -15,7 +16,8 @@ This will automatically install the entire package and make it available to impo
 Download the source package from [GitHub](https://github.com/ManiacalLabs/BiblioPixel/archive/master.zip) and unzip the contents. Inside of the package directory run the command:
 
 ```
-python setup.py install
+sudo python setup.py install
+#sudo not needed on Windows
 ```
 
 BiblioPixel should now be available to import in your python script.
@@ -41,21 +43,23 @@ While not absolutely needed for all scenarios, the following packages may be req
 These packages can be installed via:
 
 ```
-pip install pillow
-pip install spidev
-pip install pyserial
+sudo pip install pillow
+sudo pip install spidev
+sudo pip install pyserial
+#sudo not needed on Windows
 ```
 
 Or, to install everything at once, from the BiblioPixel package directory run:
 
 ```
-pip install -r requirements.txt
+sudo pip install -r requirements.txt
+#sudo not needed on Windows
 ```
 
 **Note 1: Many Linux systems will already have pyserial installed! _But_ it is likely not the correct version. Upgrade to the latest version with:**
 
 ```python
-pip install pyserial --upgrade
+sudo pip install pyserial --upgrade
 ```
 
 **Note 2: It is always possible to install these modules either direct from source or with installer packages. If you already had any of these libraries installed with pip and then install via another method, or vice-versa, then both will be installed and python may not pick up the correct version. If upgrading the module, either uninstall the original first or use the same method used to install it in the first place. Modules that came with python can be considered to have been installed using pip.**
