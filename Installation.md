@@ -1,3 +1,5 @@
+**NOTE: Python 2.7.x is REQUIRED. BiblioPixel is NOT 3.x compatible!**
+
 With either installation method, it is recommended (but not necessary) to use [virtualenv](http://docs.python-guide.org/en/latest/dev/virtualenvs/) to isolate the installation.
 
 ## Easy Installation
