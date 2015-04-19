@@ -46,6 +46,6 @@ Convenience method for setting color with individual components instead of RGB t
 - **start** - Index of the pixel where the fill should start.
 - **end** - Index of the pixel where the fill should stop. Defaults to [[lastIndex|LEDBase#lastindex]].
 
-Convenience method for setting color with an 8-bit [[HSV]] tuple value. By default, fill() sets the given color to every pixel on the strip.
+Convenience method for setting color with an 8-bit [[HSV Colors]] tuple value. By default, fill() sets the given color to every pixel on the strip.
 
 
