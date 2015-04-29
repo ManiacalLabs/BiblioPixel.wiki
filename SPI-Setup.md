@@ -16,7 +16,7 @@ While not _absolutely_ necessary, it is highly recommended to use a [level shift
 It is recommended to use Raspbian when access to the SPI port is needed. To enable SPI usage, log into the Pi console and run:
 
 ```
-sudo nano /etc/modprobe.d/raspi-blacklist.con
+sudo nano /etc/modprobe.d/raspi-blacklist.conf
 ```
 
 The change the line:
