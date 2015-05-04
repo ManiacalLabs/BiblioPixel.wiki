@@ -70,4 +70,21 @@ Draws a line along a given angle from startRing to endRing, in the given color
 Fills (draws and arc) along a given ring with the given color.
 
 
+### Properties
+***
 
+#### rings 
+
+Array of the ring mapping provided to the [[LEDCircle]] instance.
+
+#### ringCount
+
+Total number of rings, as passed to the [[LEDCircle]] instance.
+
+#### lastRing
+
+Index of the outer most ring on the circle.
+
+#### ringSteps
+
+Array of degrees between each pixel for the given ring index.
