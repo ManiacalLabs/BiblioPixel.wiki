@@ -2,7 +2,7 @@
 
 LEDCircle provides methods to control pixels arranged in concentric circles. It inherits from [[LEDBase]] and provides all of its public methods and properties.  LEDCircle actually lives at bibliopixel.led.LEDStrip but can be accessed at bibiliopixel.LEDCircle for convenience. 
 
-Unlike [[LEDStrip]] or [[LEDMatrix]], the pixels on a circular display are *not* accessed by index or (x,y) coordinate. While it may seem odd at first, it's much easy to specify the pixels by:
+Unlike [[LEDStrip]] or [[LEDMatrix]], the pixels on a circular display are *not* accessed by index or (x,y) coordinate. Instead, a [polar coordinate](http://en.wikipedia.org/wiki/Polar_coordinate_system) system is used. While it may seem odd at first, it's much easy to specify the pixels by:
 
 - Ring: Index of the concentric ring on the circle. The center point (or smallest ring) is index 0 and the indices count up from there to the outer-most ring.
 
