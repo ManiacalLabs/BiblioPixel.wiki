@@ -55,7 +55,7 @@ Returns RGB tuple, (r,g,b), if pixel is in bounds. Otherwise returns (0,0,0).
 - **angle** - Angle (0-359) of pixel on the circle. Nearest pixel to that angle, rounded down, will be chosen.
 - **color** - RGB tuple, (r,g,b), representing the color to draw.
 - **startRing** - Index of the ring where the line should start.
-- **endRing** - Index of the ring where the line should stop. Defaults to [[lastRing|LEDCircle#lastRing]].
+- **endRing** - Index of the ring where the line should stop. Defaults to [[lastRing|LEDCircle#lastring]].
 
 Draws a line along a given angle from startRing to endRing, in the given color
 
