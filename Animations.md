@@ -41,7 +41,7 @@ def step(self, amt = 1):
 The above step() implementation will fill the entire display with increasing brightness values of red, wrapping around to 0% once it reaches maximum brightness.
 
 
-#### run(amt = 1, fps=None, sleep=None, max_steps = 0, untilComplete = False, max_cycles = 0)
+#### run(amt = 1, fps=None, sleep=None, max_steps = 0, untilComplete = False, max_cycles = 0, threaded = False, joinThread = False)
 
 - **amt** - Amount to increment [\_step](#_step) after each frame is generated. Can be used to run the animation faster without changing the framerate by skipping frames.
 - **fps** - Target frames per second to run the animation at. Guaranteed to not run faster but may not run as fast as set if the frame generation and display update takes too long. Ignored if sleep is set.
@@ -49,6 +49,8 @@ The above step() implementation will fill the entire display with increasing bri
 - **max_steps** - How many total steps to run the animation for before automatically quitting. This is incremented on its own and is not effected by amt.
 - **untilComplete** - True/False: Run the animation until [animComplete](#animcomplete) flag is set by the animation itself.
 - **max_cycles** - Only used with untilComplete. If set above 0, the animation will run until [animComplete](#animcomplete) flag has been set that many times.
+- **threaded** - Setting to True will run the animation on a separate thread and return immediately, unless joinThread is set. The script or application must not close while the animation is threaded.
+- **joinThread** - If *threaded* is True, setting this to True will run the animation on another thread but run() will *not* return until the animation has completed or is stopped.
 
 
 ### Properties
