@@ -81,11 +81,11 @@ Fills (draws and arc) along a given ring with the given color.
 
 #### rings 
 
-Array of the ring mapping provided to the [[LEDCircle]] instance.
+Array of the ring mapping provided init method.
 
 #### ringCount
 
-Total number of rings, as passed to the [[LEDCircle]] instance.
+Total number of rings.
 
 #### lastRing
 
