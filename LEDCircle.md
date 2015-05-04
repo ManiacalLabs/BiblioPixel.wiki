@@ -2,6 +2,12 @@
 
 LEDCircle provides methods to control pixels arranged in concentric circles. It inherits from [[LEDBase]] and provides all of its public methods and properties.  LEDCircle actually lives at bibliopixel.led.LEDStrip but can be accessed at bibiliopixel.LEDCircle for convenience. 
 
+Unlike [[LEDStrip]] or [[LEDMatrix]], the pixels on a circular display are *not* accessed by index or (x,y) coordinate. While it may seem odd at first, it's much easy to specify the pixels by:
+
+- Ring: Index of the concentric ring on the circle. The center point (or smallest ring) is index 0 and the indices count up from there to the outer-most ring.
+
+- Angle: 0-359 value of the angle on the circle. Negative values are allowed.
+
 Currently, the only known commercial LED display that is arranged like this is one [sold by Adafruit](https://www.adafruit.com/products/2477). As you can see in the [datasheet](https://www.adafruit.com/images/product-files/2477/2477.pdf), the LEDs are, in fact, arranged in concentric circles and not a spiral. This code will *not* work with a spiral as you must specify the number of pixels in each ring.
 
 One other use for this, for example, would be on a Christmas tree display. As long as care is taken to arrange the pixels in parallel rings, increasing in size down the tree, it should work quite nicely.
