@@ -5,6 +5,7 @@
 * [[SPI Setup]]
 
 ###### [[Drivers]]
+* [[DriverAPA102]]
 * [[DriverBase]]
 * [[DriverDummy]]
 * [[DriverImageSequence]]
