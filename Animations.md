@@ -75,11 +75,11 @@ Set to True to flag the animation sequence as complete and use with the untilCom
 
 ## Class _BaseStripAnim_
 
-BaseStripAnimation is the basis for any animation that runs with an instance of [[LEDStrip]] and provides all the same methods and properties as [BaseAnimation](#class-baseanimation) plus those below.
+BaseStripAnim is the basis for any animation that runs with an instance of [[LEDStrip]] and provides all the same methods and properties as [BaseAnimation](#class-baseanimation) plus those below.
 
 #### \_\_init\_\_(led, start=0, end=-1)
 
-- **led** - An instance of [[LEDMatrix]] or [[LEDStrip]]
+- **led** - An instance of [[LEDStrip]]
 - **start** - Pixel index to start the animation at, defaults to 0
 - **end** -  Pixel index to end the animation at. It left at -1, it will default to the last pixel on the strip.
 
@@ -109,7 +109,7 @@ BaseStripAnimation is the basis for any animation that runs with an instance of 
 
 #### \_\_init\_\_(led, width=0, height=0, startX=0, startY=0)
 
-- **led** - An instance of [[LEDMatrix]] or [[LEDStrip]]
+- **led** - An instance of [[LEDMatrix]] 
 - **width** - Width of the pixel matrix. If 0, width will be retrieved from the led instance.
 - **height** - Height of the pixel matrix. If 0, height will be retrieved from the led instance.
 - **startX** - X coordinate to start the animation at.
@@ -137,3 +137,35 @@ X coordinate to start the animation at. This does not have to be used by an anim
 #### startY
 
 Y coordinate to start the animation at. This does not have to be used by an animation class but it is recommended that it be respected.
+
+
+## Class _BaseCircleAnim_
+
+BaseCircleAnim is the basis for any animation that runs with an instance of [[LEDCircle]] and provides all the same methods and properties as [BaseAnimation](#class-baseanimation) plus those below.
+
+#### \_\_init\_\_(led)
+
+- **led** - An instance of [[LEDCircle]]
+
+Note: The start and end parameters must be respected by the inheriting animation for them to do anything.
+
+### Properties
+***
+
+In addition to the properties provided by [BaseAnimation](#class-baseanimation), the following properties are available to classes that inherit from [BaseCircleAnim](#class-BaseCircleAnim).
+
+#### rings 
+
+Array of the ring mapping provided to the [[LEDCircle]] instance.
+
+#### ringCount
+
+Total number of rings, as passed to the [[LEDCircle]] instance.
+
+#### lastRing
+
+Index of the outer most ring on the circle.
+
+#### ringSteps
+
+Array of degrees between each pixel for the given ring index.
