@@ -22,6 +22,7 @@
 * [[LEDBase]]
 * [[LEDMatrix]]
 * [[LEDStrip]]
+* [[LEDCircle]]
 * [[Multiple Driver Support]]
 * [[Threaded Updates]]
 
