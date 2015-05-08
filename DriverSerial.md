@@ -56,8 +56,8 @@ Each packet sent to the serial device follows the same format:
   </tr>
   <tr>
     <td class="header">0 to 255</td>
-    <td class="header">high byte</td>
     <td class="header">low byte</td>
+    <td class="header">high byte</td>
     <td class="data">n bytes of message data</td>
   </tr>
 </table>
