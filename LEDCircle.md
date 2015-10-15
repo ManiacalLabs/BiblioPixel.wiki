@@ -1,6 +1,6 @@
 # class _bibliopixel.LEDCircle_
 
-LEDCircle provides methods to control pixels arranged in concentric circles. It inherits from [[LEDBase]] and provides all of its public methods and properties.  LEDCircle actually lives at bibliopixel.led.LEDStrip but can be accessed at bibiliopixel.LEDCircle for convenience. 
+LEDCircle provides methods to control pixels arranged in concentric circles. It inherits from [[LEDBase]] and provides all of its public methods and properties.  LEDCircle actually lives at bibliopixel.led.LEDStrip but can be accessed at bibiliopixel.LEDCircle for convenience.
 
 Unlike [[LEDStrip]] or [[LEDMatrix]], the pixels on a circular display are *not* accessed by index or (x,y) coordinate. Instead, a [polar coordinate](http://en.wikipedia.org/wiki/Polar_coordinate_system) system is used. While it may seem odd at first, it's much easy to specify the pixels by:
 
@@ -12,7 +12,8 @@ Currently, the only known commercial LED display that is arranged like this is o
 
 One other use for this, for example, would be on a Christmas tree display. As long as care is taken to arrange the pixels in parallel rings, increasing in size down the tree, it should work quite nicely.
 
-#### \_\_init\_\_(driver, rings, rotation, threadedUpdate)
+#### \_\_init\_\_
+(driver, rings, rotation, maxAngleDiff=0, threadedUpdate=False, masterBrightness=255)
 
 - **driver** - A driver class or list of driver classes that inherit from bibliopixel.drivers.[[DriverBase]]. See the [[Drivers]] page for more info.
 - **rings** - Array of first and last pixel index in each ring. For example, the ring mapping for the Adafruit display mentioned above is:
@@ -30,17 +31,21 @@ rings = [
     [0,47],     #9 - Outer most ring
 ]
 ```
-- **rotation** - Degrees (-359 through 359) to rotate entire display by. 
+- **maxAngleDiff** - Maximum angle the resolved pixel can be from the given angle. If outside of that range (in either direction) the pixel will be dropped. Setting to 0 (default) means to limit.
+- **rotation** - Degrees (-359 through 359) to rotate entire display by.
 - **threadedUpdate** - Display updates will run in background thread if True. Defaults to False.
+- **masterBrightness** - Default master brightness value, 0-255
 
-#### angleToPixel(angle, ring)
+#### angleToPixel
+(angle, ring)
 
 - **angle** - Angle (0-359) of pixel on the circle. Nearest pixel to that angle, rounded down, will be chosen.
 - **ring** - Index of the ring on which the pixel lies.
 
 Returns pixel index of nearest pixel to (angle, ring). Should not generally be used.
 
-#### set(ring, angle, color)
+#### set
+(ring, angle, color)
 
 - **ring** - Index of the ring on which the pixel lies.
 - **angle** - Angle (0-359) of pixel on the circle. Nearest pixel to that angle, rounded down, will be chosen.
@@ -48,7 +53,8 @@ Returns pixel index of nearest pixel to (angle, ring). Should not generally be u
 
 Set value of pixel at (angle, ring) to given color.
 
-#### get(ring, angle)
+#### get
+(ring, angle)
 
 - **ring** - Index of the ring on which the pixel lies.
 - **angle** - Angle (0-359) of pixel on the circle. Nearest pixel to that angle, rounded down, will be chosen.
@@ -56,7 +62,8 @@ Set value of pixel at (angle, ring) to given color.
 Returns RGB tuple, (r,g,b), if pixel is in bounds. Otherwise returns (0,0,0).
 
 
-#### drawRadius(angle, color, startRing, endRing)
+#### drawRadius
+(angle, color, startRing, endRing)
 
 - **angle** - Angle (0-359) of pixel on the circle. Nearest pixel to that angle, rounded down, will be chosen.
 - **color** - RGB tuple, (r,g,b), representing the color to draw.
@@ -66,7 +73,8 @@ Returns RGB tuple, (r,g,b), if pixel is in bounds. Otherwise returns (0,0,0).
 Draws a line along a given angle from startRing to endRing, in the given color
 
 
-#### fillRing(ring, color, startAngle, endAngle)
+#### fillRing
+(ring, color, startAngle, endAngle)
 
 - **ring** - Index of ring to fill.
 - **color** - RGB tuple, (r,g,b), representing the color to fill.
@@ -79,7 +87,7 @@ Fills (draws and arc) along a given ring with the given color.
 ### Properties
 ***
 
-#### rings 
+#### rings
 
 Array of the ring mapping provided init method.
 
