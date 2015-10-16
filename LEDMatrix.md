@@ -18,7 +18,7 @@ LEDMatrix provides methods to control a matrix of pixels, currently with the ass
 
 #### set
 (x, y, color)
-
+ 
 - **x** - x coordinate of pixel
 - **y** - y coordinate of pixel
 - **color** - RGB tuple, (r,g,b), representing the color to set. If a texture has been set with [[setTexture|#setTexture]], color can be left off or set to None to use the pixel color from the texture instead.

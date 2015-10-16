@@ -12,6 +12,7 @@ WS2801 = [int(pow(float(i) / 255.0, 2.5) * 255.0) for i in range(256)]
 
 To use these gamma corrections with a driver that supports them, simple load the correction table into the driver as follows:
 
+
 ```python
 #from bibliopixel.gamma
 driver = DriverSerial(type = LEDTYPE.WS2801, num = 12, gamma = bibliopixel.gamma.WS2801)

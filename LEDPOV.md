@@ -14,7 +14,7 @@ LEDPOV provides methods to control persistence of vision (POV) displays, which a
 
 All drawing methods from [[LEDMatrix]] are available for use with LEDPOV. It does however, overwrite the normal update method. Currently none of the animation classes properly handle LEDPOV because there is no way to set how long each frame displays for. Because of this, they will simply display each vertical column as fast as possible. [[BasePOVAnim]] will likely be created in the near future to fix this. For now, the best way to use LED POV is to load or generate a single image and then call the update method directly, like this:
 
-```python
+```python 
 from bibliopixel.led import *
 import bibliopixel.image as img
 from bibliopixel.drivers.serial_driver import *

@@ -5,6 +5,7 @@ The Hue-Saturation-Value color model differs from 'traditional' computer HSV col
 ### Numeric range differences: everything here is 0-255
 In 'traditional' computer HSV color models, hue is represented as a number (of degrees) from 0-360.  Saturation and value are often represented as numbers (percentages) from 0-100.  But neither "360" nor "100" is a particularly computer-native number, and there's no strong reason to use 'degrees' to represent hue, nor 'percentages' to represent saturation or value; they're all pretty much arbitrary scales.  Accordingly, to make your code smaller, faster, and more efficient, the BiblioPixel library uses simple one-byte values (from 0-255) for hue, and for saturation, and for value.  The performance implications are discussed further below, but suffice it to say that it's faster this way.
 
+
 ### Color map: "Rainbow" vs "Spectrum"
 Traditional computer HSV color models use a 'spectrum' color map, and BiblioPixel _does_ offer a "[[hsv2rgb_spectrum|Colors-Module#hsv2rgb_spectrumhsv]]" function.  However, by default BiblioPixel uses a 'rainbow' color map instead of a spectrum. The 'rainbow' color map provides more evenly-spaced color bands, including a band of 'yellow' which is the same width as other colors, and which has an appropriately high inherent brightness.  Traditional 'spectrum' HSV color maps have much narrower bands of yellow, and the yellow can also appear muddy.  (Wikipedia has further discussion about the nature of spectrum-vs-rainbow: http://en.wikipedia.org/wiki/Rainbow#Number_of_colours_in_spectrum_or_rainbow )
 
@@ -26,7 +27,7 @@ These charts show several things about each part of the color map:
 
 
 ### Why BiblioPixel full-range one-byte hues are faster
-Animations using BiblioPixel HSV colors are often be much, _much_ faster than traditional HSV code, because BiblioPixel HSV code has been designed for maximum performance, even when running on slower embedded devices like the Raspberry Pi.  One of the big design decisions was to represent hue as a number from 0-255, rather than from 0-359 (or 0-95); here's an example of how the BiblioPixel hue range design (from 0-255) makes your animation code faster, just by keeping 'hue' down to a single full-range one-byte number. 
+Animations using BiblioPixel HSV colors are often be much, _much_ faster than traditional HSV code, because BiblioPixel HSV code has been designed for maximum performance, even when running on slower embedded devices like the Raspberry Pi.  One of the big design decisions was to represent hue as a number from 0-255, rather than from 0-359 (or 0-95); here's an example of how the BiblioPixel hue range design (from 0-255) makes your animation code faster, just by keeping 'hue' down to a single full-range one-byte number.
 
 Each of the following 3 lines of code were run 10,000 times on a Windows 8 system running on a 4th Gen 2.8GHz Core i7.
 
@@ -41,9 +42,8 @@ colors = [colors.hsv2rgb_360((h, 1.0, 1.0)) for h in range(256)]
 
 The average time for each is as follows:
 
-- **[[hue2rgb_raw|colors-module#hue2rgb_rawhue]]:** 461 ms 
+- **[[hue2rgb_raw|colors-module#hue2rgb_rawhue]]:** 461 ms
 - **[[hsv2rgb_raw|colors-module#hsv2rgb_rawhsv]]:** 1858 ms
 - **[[hsv2rgb_360|colors-module#hsv2rgb_360hsv]]:** 3800 ms
 
 As you can see, [[hsv2rgb_360|colors-module#hsv2rgb_360hsv]] (which uses the python native, 0-360, colorsys.hsv_to_rgb) takes almost twice as long as the BiblioPixel [[hsv2rgb|colors-module#hsv2rgbhsv]] method. More important, when at all possible, the [[hue2rgb|colors-module#hue2rgbhue]] method should be used which is 4 times faster still. This method _only_ takes the desired hue value and assumes maximum saturation and value but uses a look-up table instead for performance. If 0-360 hue values are required but saturation and value can be maximum values, [[hue2rgb_360|colors-module#hue2rgb_360hue]] is also provided which provides similar performance to [[hue2rgb|colors-module#hue2rgbhue]].
-

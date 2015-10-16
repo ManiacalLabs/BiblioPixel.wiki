@@ -27,7 +27,7 @@ Set value of pixel to given color.
 Returns RGB tuple, (r,g,b), if pixel is in bounds. Otherwise returns (0,0,0).
 
 
-#### fill
+#### fill 
 (color, start=0, end=-1)
 
 - **color** - RGB tuple, (r,g,b), representing the color to fill.

@@ -101,7 +101,7 @@ Callable from [[LEDStrip]] and [[LEDMatrix]]. The last valid pixel index accepte
 
 #### buffer
 
-Callable from [[LEDStrip]] and [[LEDMatrix]]. The current display buffer, in the format [R0, G0, B0, R1, G1, B1, ...]. *Use caution. It is not recommended to modify this directly. Use [setBuffer](#setbufferbuf) instead.
+Callable from [[LEDStrip]] and [[LEDMatrix]]. The current display buffer, in the format [R0, G0, B0, R1, G1, B1, ...]. \*Use caution. It is not recommended to modify this directly. Use [setBuffer](#setbufferbuf) instead.
 
 
 #### masterBrightness

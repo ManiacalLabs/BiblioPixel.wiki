@@ -29,7 +29,7 @@ rings = [
     [92,131],   #7
     [48,91],    #8
     [0,47],     #9 - Outer most ring
-]
+] 
 ```
 - **maxAngleDiff** - Maximum angle the resolved pixel can be from the given angle. If outside of that range (in either direction) the pixel will be dropped. Setting to 0 (default) means to limit.
 - **rotation** - Degrees (-359 through 359) to rotate entire display by.

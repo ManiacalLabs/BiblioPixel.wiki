@@ -2,7 +2,7 @@
 
 NetworkReceiver allows receiving LED data as TCP packets over the network from [[DriverNetwork]] or any other sender that implements the same [[protocol|DriverNetwork#protocol]]. Usage is as follows:
 
-```python
+```python 
 #receiver.py
 from bibliopixel.drivers.network_receiver import NetworkReceiver
 from bibliopixel.drivers.LPD8806 import *
@@ -13,7 +13,7 @@ driver = DriverLPD8806(100)
 led = LEDStrip(driver)
 
 receiver = NetworkReceiver(led)
-receiver.start() #returns immediately, must loop or do other work 
+receiver.start() #returns immediately, must loop or do other work
 ```
 
 ```python
@@ -39,10 +39,9 @@ led = LEDStrip(driver)
 
 - **join** - True causes this method to block until the receiver thread ends.
 
-Starts the receiver thread and returns unless join == True. 
+Starts the receiver thread and returns unless join == True.
 
 
 #### stop()
 
 Stops the receiver thread and closes all connections.
-

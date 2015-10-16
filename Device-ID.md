@@ -1,4 +1,4 @@
-USB Serial devices like the [AllPixel](http://maniacallabs.com/AllPixel/) (which uses the ATMega32u4) don't typically have unique serial numbers programmed into the device. Because of this, there is no guarantee what COM port name the device will be assigned when using multiple devices. Even if the devices are left plugged in, a system reboot can completely re-assign the port names, depending on the order in which the devices were enumerated. 
+USB Serial devices like the [AllPixel](http://maniacallabs.com/AllPixel/) (which uses the ATMega32u4) don't typically have unique serial numbers programmed into the device. Because of this, there is no guarantee what COM port name the device will be assigned when using multiple devices. Even if the devices are left plugged in, a system reboot can completely re-assign the port names, depending on the order in which the devices were enumerated.
 
 This was problematic when using multiple devices like the [AllPixel](http://maniacallabs.com/AllPixel/) with BiblioPixel's [[Multiple Driver Support]]. Each serial device connects to a specific region of a display so BiblioPixel, therefore, must know which port name corresponds to which device without having to reconfigure the drivers after each system boot. This is where device IDs come in.
 
@@ -18,6 +18,7 @@ Device ID of COM7: 0
 Input new ID (enter to skip): 32
 Device ID set to: 32
 ```
+
 
 Once you have set the device IDs, simply provide it to [[DriverSerial]] in the init parameters:
 

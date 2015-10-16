@@ -7,6 +7,7 @@ anim = StripChannelTest(led)
 anim.run()
 ```
 
+
 This will run StripChannelTest continuously and as fast as possible.
 
 For more information on using the animation classes, see [[Writing an Animation]].

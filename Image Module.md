@@ -21,7 +21,7 @@ showImage() will load a static image and display it on the matrix. To decrease l
 ```python
 import bibliopixel.image as image
 image.showImage(led, "test.png", bgcolor = (64, 64, 64))
-#displays test.png with background of 25% white
+#displays test.png with background of 25% white 
 ```
 
 ### loadImage
