@@ -2,8 +2,7 @@
 
 DriverVisualizer is provided mainly for test and development purposes and allows the display of any animations via a simple GUI instead of on actual hardware. The UI is written with [Tkinter](https://wiki.python.org/moin/TkInter) and will run on any window environment supported by python and Tkinter.
 
-#### \_\_init\_\_
-(num = 0, width = 0, height = 0, pixelSize = 15, port = 1618, stayTop = False)
+#### \_\_init\_\_(num = 0, width = 0, height = 0, pixelSize = 15, port = 1618, stayTop = False)
 
 - **num** - Number of pixels to be to display. Use for displaying a strip of pixels.
 - **width** - Width of matrix to display. Must use with height.
