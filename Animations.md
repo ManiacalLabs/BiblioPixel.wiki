@@ -7,7 +7,7 @@ anim = StripChannelTest(led)
 anim.run()
 ```
 
-This will run StripChannelTest continuously and as fast as possible.
+This will run StripChannelTest continuously and as fast as possible. 
 
 For more information on using the animation classes, see [[Writing an Animation]].
 
@@ -15,23 +15,16 @@ For more information on using the animation classes, see [[Writing an Animation]
 
 BaseAnimation serves as the basis for [BaseStripAnim](#class-basestripanim) and [BaseMatrixAnim](#class-basematrixanim) and should not be inherited from directly. It simply provides any code that is shared between [BaseStripAnim](#class-basestripanim) and [BaseMatrixAnim](#class-basematrixanim).
 
-#### \_\_init\_\_
-(led)
+#### \_\_init\_\_(led)
 
 - **led** - An instance of [[LEDMatrix]] or [[LEDStrip]]
 
 
-#### preRun
+#### preRun()
 
 By default, preRun does nothing but can be overridden by any class that inherits from [BaseStripAnim](#class-basestripanim) and [BaseMatrixAnim](#class-basematrixanim). If overridden, if will always be called at the beginning of each call to [run()](#run). This is mainly provided as a way to always initialize to a proper state without the user of your animation class having to call anything except [run()](#run).
 
-#### preStep
-
-By default, preStep does nothing but can be overridden by any class that inherits from [BaseStripAnim](#class-basestripanim) and [BaseMatrixAnim](#class-basematrixanim). If overridden, if will always be called at the beginning of each call to [step()](#step). This is mainly provided as a way to always initialize to a proper state without the user of your animation class having to call anything except [step()](#step).
-
-
-#### step
-(amt = 1)
+#### step(amt = 1)
 
 - **amt** - Amount to increment [\_step](#_step) by after each call to step(). Increments by 1 by default. As step() is generally called by [run()](#run), this value will be set to whatever is passed into [run()](#run). This parameter is required by can be ignored by your step() implementation. Actually incrementing [\_step](#_step) is the responsibility of the animation author.
 
@@ -48,8 +41,7 @@ def step(self, amt = 1):
 The above step() implementation will fill the entire display with increasing brightness values of red, wrapping around to 0% once it reaches maximum brightness.
 
 
-#### run
-(amt = 1, fps=None, sleep=None, max_steps = 0, untilComplete = False, max_cycles = 0, threaded = False, joinThread = False, callback = None)
+#### run(amt = 1, fps=None, sleep=None, max_steps = 0, untilComplete = False, max_cycles = 0, threaded = False, joinThread = False)
 
 - **amt** - Amount to increment [\_step](#_step) after each frame is generated. Can be used to run the animation faster without changing the framerate by skipping frames.
 - **fps** - Target frames per second to run the animation at. Guaranteed to not run faster but may not run as fast as set if the frame generation and display update takes too long. Ignored if sleep is set.
@@ -59,7 +51,6 @@ The above step() implementation will fill the entire display with increasing bri
 - **max_cycles** - Only used with untilComplete. If set above 0, the animation will run until [animComplete](#animcomplete) flag has been set that many times.
 - **threaded** - Setting to True will run the animation on a separate thread and return immediately, unless joinThread is set. The script or application must not close while the animation is threaded.
 - **joinThread** - If *threaded* is True, setting this to True will run the animation on another thread but run() will *not* return until the animation has completed or is stopped.
-- **callback** - Function to call when the animation completes. untilCompelte or max_cycles must be set.
 
 
 ### Properties
@@ -71,7 +62,7 @@ Instance of [[LEDMatrix]] or [[LEDStrip]] that was passed into the animation.
 
 #### \_step
 
-The current frame step which can be used for keeping track of the animation state and is incremented in [step()](#step)
+The current frame step which can be used for keeping track of the animation state and is incremented in [step()](#stepamt--1)
 
 #### _internalDelay
 
@@ -86,8 +77,7 @@ Set to True to flag the animation sequence as complete and use with the untilCom
 
 BaseStripAnim is the basis for any animation that runs with an instance of [[LEDStrip]] and provides all the same methods and properties as [BaseAnimation](#class-baseanimation) plus those below.
 
-#### \_\_init\_\_
-(led, start=0, end=-1)
+#### \_\_init\_\_(led, start=0, end=-1)
 
 - **led** - An instance of [[LEDStrip]]
 - **start** - Pixel index to start the animation at, defaults to 0
@@ -97,6 +87,7 @@ Note: The start and end parameters must be respected by the inheriting animation
 
 ### Properties
 ***
+
 In addition to the properties provided by [BaseAnimation](#class-baseanimation), the following properties are available to classes that inherit from [BaseStripAnim](#class-basestripanim).
 
 #### _start
@@ -116,10 +107,9 @@ The calculated size of the total animation space, (_end - _start)
 
 BaseStripAnimation is the basis for any animation that runs with an instance of [[LEDStrip]] and provides all the same methods and properties as [BaseAnimation](#class-baseanimation) plus those below.
 
-#### \_\_init\_\_
-(led, width=0, height=0, startX=0, startY=0)
+#### \_\_init\_\_(led, width=0, height=0, startX=0, startY=0)
 
-- **led** - An instance of [[LEDMatrix]]
+- **led** - An instance of [[LEDMatrix]] 
 - **width** - Width of the pixel matrix. If 0, width will be retrieved from the led instance.
 - **height** - Height of the pixel matrix. If 0, height will be retrieved from the led instance.
 - **startX** - X coordinate to start the animation at.
@@ -134,11 +124,11 @@ In addition to the properties provided by [BaseAnimation](#class-baseanimation),
 
 #### width
 
-Width of the pixel matrix to use with the animation.
+Width of the pixel matrix.
 
 #### height
 
-Height of the pixel matrix to use with the animation.
+Height of the pixel matrix.
 
 #### startX
 
@@ -148,48 +138,12 @@ X coordinate to start the animation at. This does not have to be used by an anim
 
 Y coordinate to start the animation at. This does not have to be used by an animation class but it is recommended that it be respected.
 
-## Class _BaseGameAnim_
-
-BaseGameAnim is the basis for interactive animations and inherits from [BaseMatrixAnim](#class-basematrixanim), providing all the same methods and properties. However, it also provides automatic handling for inputs and speed timing. It is highly recommended that game animations be designed to run at a specific frame-rate as the timing is based off of frames, not actual clock time. Max speed will depending on the performance of your display but 30fps has been found to work well in most cases.
-
-#### \_\_init\_\_
-(led, inputDev)
-
-- **led** - An instance of [[LEDMatrix]]
-- **inputDev** - An input device class object that inherits from [[BaseGamePad|GamePad#class-basegamepad]]. This is required to get control input for the animation.
-
-#### checkSpeed
-(name)
-
-- **name** - Name of the timing object to check as setup by [setSpeed](#setspeed)
-
-checkSpeed can be used in your animation inside of the [step()](#step) method to determine if something should change on that frame, such as moving a sprite.
-
-#### setSpeed
-(name, speed)
-
-- **name** - Name for this timing object. Used to check via [checkSpeed](#checkspeed).
-- **speed** - Int value >= 1. [checkSpeed](#checkspeed) will return true when ```(frameCount % speed)``` equals 0, making this an inverse value. Lower is faster. 1 means [checkSpeed](#checkspeed) will return True *every* frame. 4 means [checkSpeed](#checkspeed) returns True every *fourth* frame and is 1/4th the speed.
-
-#### addKeyFunc
-(key, func, speed=1, hold=True)
-
-- **key** - Name of the key used by your [[GamePad|GamePad#class-basegamepad]] instance, such as "A" or "START"
-- **func** - Function to call when key is pressed or held. May be a lambda.
-- **speed** - How often to respond to the key being pressed. Same logic as [checkSpeed](#checkspeed).
-- **hold** - Continue to call func as long as the key is pressed.
-
-#### handleKeys
-
-This **MUST** be called inside of the animation [step()](#step) method. It is kept as a manual call so that the developer can decide where in their [step()](#step) process to handle inputs.
-
 
 ## Class _BaseCircleAnim_
 
 BaseCircleAnim is the basis for any animation that runs with an instance of [[LEDCircle]] and provides all the same methods and properties as [BaseAnimation](#class-baseanimation) plus those below.
 
-#### \_\_init\_\_
-(led)
+#### \_\_init\_\_(led)
 
 - **led** - An instance of [[LEDCircle]]
 
@@ -197,9 +151,10 @@ Note: The start and end parameters must be respected by the inheriting animation
 
 ### Properties
 ***
+
 In addition to the properties provided by [BaseAnimation](#class-baseanimation), the following properties are available to classes that inherit from [BaseCircleAnim](#class-BaseCircleAnim).
 
-#### rings
+#### rings 
 
 Array of the ring mapping provided to the [[LEDCircle]] instance.
 
