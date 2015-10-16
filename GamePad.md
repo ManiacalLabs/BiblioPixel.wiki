@@ -32,10 +32,27 @@ Override if special handling needs to be done when finished with the class insta
 
 # Class WinGamePadEmu
 
-Located at bibliopixel.win_gamepad_emu, this GamePad driver is mainly intended for testing by globally hooking into the system keyboard events, since BiblioPixel does have a window to handle input. [Python for Windows Extensions](http://sourceforge.net/projects/pywin32/) must be installed for this to function.
+Located at bibliopixel.win_gamepad_emu, this GamePad driver is mainly intended for testing by globally hooking into the system keyboard events, since BiblioPixel does not have a window to handle input. [Python for Windows Extensions](http://sourceforge.net/projects/pywin32/) must be installed for this to function.
 
 #### \_\_init\_\_
 (btn_map)
 
-- **btn_map** - A list of tuples or string values mapping keyboard keys to output names. If an entry is just a single string value it will try to map to a keyboard
-By default, this uses the arrow keys for D-Pad input and Enter="START", SpaceBar="SELECT", A="A", S="B", Z="X", and X="Y"
+- **btn_map** - A dictionary mapping keyboard keys to output names. If an entry is just a single string value it will try to map to a keyboard
+By default, this uses the arrow keys for D-Pad input and Enter="START", SpaceBar="SELECT", A="A", S="B", Z="X", and X="Y" as shown below:
+
+```python
+{
+    "UP": win32con.VK_UP,
+    "DOWN": win32con.VK_DOWN,
+    "LEFT": win32con.VK_LEFT,
+    "RIGHT": win32con.VK_RIGHT,
+    "SELECT": win32con.VK_SPACE,
+    "START": win32con.VK_RETURN,
+    "A": "A",
+    "B": "S",
+    "X": "Z",
+    "Y": "X"
+}
+```
+
+Available win32con values can be viewed [here](https://github.com/wuub/SublimePTY/blob/master/console/win32_keymap.py). Character keys can be specified simply by a string of that character.

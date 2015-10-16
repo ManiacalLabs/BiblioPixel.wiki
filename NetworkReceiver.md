@@ -13,7 +13,7 @@ driver = DriverLPD8806(100)
 led = LEDStrip(driver)
 
 receiver = NetworkReceiver(led)
-receiver.start() #returns immediately, must loop or do other work 
+receiver.start() #returns immediately, must loop or do other work
 ```
 
 ```python
@@ -28,21 +28,22 @@ led = LEDStrip(driver)
 #run animations here
 ```
 
-#### \_\_init\_\_(led, port = 3142, interface = '0.0.0.0')
+#### \_\_init\_\_
+(led, port = 3142, interface = '0.0.0.0')
 
 - **led** - Instance of [[LEDStrip]] or [[LEDMatrix]] to send the received LED data to.
 - **port** - Port number to use. Only need to change if port is already in use or if using multiple receivers.
 - **interface** - Network interface for the receiver to listen on. By default all available interfaces are used. Set this to 'localhost' to only accept connections from the current system.
 
 
-#### start(join = False)
+#### start
+(join = False)
 
 - **join** - True causes this method to block until the receiver thread ends.
 
-Starts the receiver thread and returns unless join == True. 
+Starts the receiver thread and returns unless join == True.
 
 
 #### stop()
 
 Stops the receiver thread and closes all connections.
-
