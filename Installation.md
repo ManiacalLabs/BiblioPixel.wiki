@@ -25,15 +25,9 @@ sudo python setup.py install
 
 BiblioPixel should now be available to import in your python script.
 
-The source package also includes the following example/test scripts in the root directory:
-
-* matrix_setup.py - For the [[Display Setup]] process with a matrix display.
-* strip_setup.py - For the [[Display Setup]] process with a strip display.
-* network_receiver_example.py - Example network receiver.
-* network_sender_example.py - Example network sender.
-* matrix_animations.py - A selection of animations for matrix displays.
-* strip_animations.py - A selection of animations for strip displays.
+The source package also includes the following utility scripts in the util directory:
 * DeviceIDManager.py - Script for viewing and setting the device ID on the [AllPixel](http://maniacallabs.com/AllPixel)
+* AllPixelConfigure.py - Script for setting up the [AllPixel](http://maniacallabs.com/AllPixel) configuration without first writing script code.
 
 ## Requirements
 
