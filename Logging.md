@@ -1,4 +1,4 @@
-BiblioPixel provides an information and debug logging system via the built-in Python [logging](https://docs.python.org/2/library/logging.html) module. To enable the ability to turn built-in debugging information about the BiblioPixel classes, an internal wrapper located in _bibliopixel.log_. 
+BiblioPixel provides an information and debug logging system via the built-in Python [logging](https://docs.python.org/2/library/logging.html) module. To enable the ability to turn built-in debugging information about the BiblioPixel classes, an internal wrapper located in _bibliopixel.log_.
 
 To enable these debug messages, insert the following code at the top of your script:
 
@@ -35,5 +35,5 @@ To output to the log, use the following methods:
 * log.logger.warning(str)
 * log.logger.error(str)
 * log.logger.critical(str)
-
-For convenience, the ERROR and CRITICAL log messages are automatically placed on the stderr stream so that they can be more easily separated from normal output. 
+ 
+For convenience, the ERROR and CRITICAL log messages are automatically placed on the stderr stream so that they can be more easily separated from normal output.

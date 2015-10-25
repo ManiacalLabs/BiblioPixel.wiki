@@ -12,7 +12,7 @@
 * [[DriverHue]]
 * [[DriverLPD8806]]
 * [[DriverNetwork]]
-    * [[NetworkReceiver]] 
+    * [[NetworkReceiver]]
 * [[DriverSerial]]
     * [[Device ID]]
 * [[DriverSPIBase]]
@@ -39,4 +39,3 @@
 ###### [[Image Module]]
 
 ###### [[Logging]]
-

@@ -2,11 +2,12 @@
 
 DriverSerial allows for the control of the [AllPixel](http://maniacallabs.com/AllPixel) or any other serial device that implements the same [protocol](#protocol).
 
-#### \_\_init\_\_(type, num, dev="", c_order = ChannelOrder.RGB, SPISpeed = 16, gamma = None, restart_timeout = 3, deviceID = None, hardwareID = "1D50:60AB")
+#### \_\_init\_\_
+(type, num, dev="", c_order = ChannelOrder.RGB, SPISpeed = 16, gamma = None, restart_timeout = 3, deviceID = None, hardwareID = "1D50:60AB")
 
 - **type** - Type of LEDs being controlled by the serial hardware. See [LED Types](#led-types) for more info.
 - **num** - Number of pixels to be controlled.
-- **dev** - The name of the COM port to be used. If using the [AllPixel](http://maniacallabs.com/AllPixel) this can be left blank and the port name will be automatically detected. 
+- **dev** - The name of the COM port to be used. If using the [AllPixel](http://maniacallabs.com/AllPixel) this can be left blank and the port name will be automatically detected.
 - **c_order** - Optional: Channel order used by the attached display. Can be any of the six options in the ChannelOrder class. See [[Channel Order|Display-Setup#channel-order]] for more details.
 - **SPISpeed** - Optional. The SPI speed, in MHz, to use when communicating with SPI-based strips. Valid range; 1-24.
 - **gamma** - 256 value gamma correction list. The list _MUST_ contain 256 8-bit integer values. Predefined corrections lists can be found in [[bibliopixel.gamma|Gamma-Correction]]
@@ -14,7 +15,8 @@ DriverSerial allows for the control of the [AllPixel](http://maniacallabs.com/Al
 - **deviceID** - User-set unique ID of the device to connect to. See [[Device ID]] for more details.
 - **hardwareID** - USB Vendor ID and Product ID of the device, in "VID:PID" form. This is used to auto-detect a connected device based on it's Vendor and Product information. This defaults to the VID/PID pair of the [AllPixel](http://maniacallabs.com/AllPixel) but this parameter is provided to override the value if using another device.
 
-#### setMasterBrightness(brightness)
+#### setMasterBrightness
+(brightness)
 
 - **brightness** - 8-bit (0-255) brightness value.
 

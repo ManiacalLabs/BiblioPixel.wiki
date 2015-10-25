@@ -3,7 +3,7 @@ As of v1.1.0 of BiblioPixel, there is support for pushing data to the display on
 Threaded updates defaults to off and it is best to test with the feature both on and off before settling on which to use. It can be enabled by setting the threadedUpdate parameter to True, like this:
 ```python
 led = LEDStrip(driver, threadedUpdate = True)
-```
+``` 
 
 Depending on the display, operating system, CPU capabilities, and if multiple devices are being used, not using threaded updates may even be faster. For example, on a single CPU core system like the Raspberry Pi, the update thread must share CPU time with the frame generation thread. So there is little advantage. But on a multi-core CPU system, the generation thread and update thread(s) will likely run on different cores, therefore not sharing system resources.
 

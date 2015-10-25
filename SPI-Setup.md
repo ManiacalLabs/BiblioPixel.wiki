@@ -6,11 +6,11 @@ While SPI drivers (those inheriting from [[DriverSPIBase]]) can interface with S
 
 ```
 pip install spidev
-```
+``` 
 
 ## Voltage Protection
 
-While not _absolutely_ necessary, it is highly recommended to use a [level shifter](http://www.adafruit.com/products/757). This is because the Raspberry Pi & BeagleBone Black use 3.3V logic and most LED strips use 5V. Since only the SPI output is being used it should not harm the strip or the Pi but the logic voltage may be too low for the strip, especially over long distances. 
+While not _absolutely_ necessary, it is highly recommended to use a [level shifter](http://www.adafruit.com/products/757). This is because the Raspberry Pi & BeagleBone Black use 3.3V logic and most LED strips use 5V. Since only the SPI output is being used it should not harm the strip or the Pi but the logic voltage may be too low for the strip, especially over long distances.
 ## Raspberry Pi
 
 It is recommended to use Raspbian when access to the SPI port is needed. To enable SPI usage, log into the Pi console and run:
@@ -87,7 +87,7 @@ crw-rw---T 1 root spi 153, 1 May 15 02:22 /dev/spidev1.0
 crw-rw---T 1 root spi 153, 0 May 15 02:22 /dev/spidev1.1
 ```
 
-Note: By using the pre-compiled overlay that comes on the device, the SPI port is in fact named spidev1.* instead of spidev0.* This is *still* the SPI0 device, despite the file name. 
+Note: By using the pre-compiled overlay that comes on the device, the SPI port is in fact named spidev1.* instead of spidev0.* This is *still* the SPI0 device, despite the file name.
 
 You should also be able to see the pingroups:
 
@@ -113,4 +113,3 @@ Once SPI has been enabled, your LED strip should be connected to the BBB like in
 
 [[img/BBB_LEDStrip_bb.png]]
 [Click for larger view](img/BBB_LEDStrip_bb.png)
-

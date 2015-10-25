@@ -13,7 +13,7 @@ driver = DriverLPD8806(100)
 led = LEDStrip(driver)
 
 receiver = NetworkReceiver(led)
-receiver.start() #returns immediately, must loop or do other work 
+receiver.start() #returns immediately, must loop or do other work
 ```
 
 ```python
@@ -28,7 +28,8 @@ led = LEDStrip(driver)
 #run animations here
 ```
 
-#### \_\_init\_\_(num = 0, width = 0, height = 0, host = "localhost", port = 3142)
+#### \_\_init\_\_
+(num = 0, width = 0, height = 0, host = "localhost", port = 3142)
 
 - **num** - Number of pixels to be controlled.
 - **width** - Width of matrix, optional. Automatically passed to [[LEDMatrix]].
@@ -36,7 +37,8 @@ led = LEDStrip(driver)
 - **host** - Network name or IP address of the receiver to connect to.
 - **port** - Port number to use. Only need to change if port is already in use on the receiving system or if using multiple receivers.
 
-#### setMasterBrightness(brightness)
+#### setMasterBrightness
+(brightness)
 
 - **brightness** - 8-bit (0-255) brightness value.
 

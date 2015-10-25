@@ -2,7 +2,8 @@
 
 DriverBase provides the framework on which driver classes build. It cannot be used directly by itself. This is here to document the methods it provides for the classes built upon it and for anyone wanting to build their own drivers.
 
-#### \_\_init\_\_(num, width = 0, height = 0, c_order = ChannelOrder.RGB, gamma = None)
+#### \_\_init\_\_
+(num, width = 0, height = 0, c_order = ChannelOrder.RGB, gamma = None)
 
 - **num** - Number of pixels to be controlled.
 - **width** - Optional: Width of matrix display. If using [[LEDMatrix]], its width property will automatically be set from this value.
@@ -12,21 +13,24 @@ DriverBase provides the framework on which driver classes build. It cannot be us
 
 For new drivers that inherit from DriverBase, only the num parameter needs to be made available, but it is greatly suggested that the rest are also made available to provide a common interface.
 
-#### update(data)
+#### update
+(data)
 
 - **data** - Pixel data in the format [R0, G0, B0, R1, G1, B1, ...]
 
 The driver update() method is automatically called by the update() method of [[LEDStrip]] or [[LEDMatrix]]. This method _MUST_ be implemented by new driver classes and is where the pixel data should be pushed to the display.
 
 
-#### setMasterBrightness(brightness)
+#### setMasterBrightness
+(brightness)
 
 - **brightness** - 8-bit (0-255) brightness value.
 
 This method only need be implemented by new drivers if it is for a device that supports brightness control in hardware. If it is implemented, the method must return true to inform [[LEDStrip]] or [[LEDMatrix]] that brightness control has been passed off to the driver. When [setMasterBrightness](LEDBase#setmasterbrightnessbright) is called on [[LEDStrip]] or [[LEDMatrix]], it will first check if the driver supports it and, if not, will fall back to scaling colors internally.
 
 
-#### \_fixData(data)
+#### \_fixData
+(data)
 
 - **data** - Pixel data in the format [R0, G0, B0, R1, G1, B1, ...]
 
