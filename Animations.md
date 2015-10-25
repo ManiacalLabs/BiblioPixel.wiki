@@ -48,6 +48,12 @@ def step(self, amt = 1):
 
 The above step() implementation will fill the entire display with increasing brightness values of red, wrapping around to 0% once it reaches maximum brightness.
 
+### stopThread
+(wait = False)
+
+- **wait** - Blocks until thread completes if True
+
+Stops the animation immediately even if it is in the middle waiting to start the next step. Call this from the main thread when the animation has been run with *threaded = True*.
 
 #### run
 (amt = 1, fps=None, sleep=None, max_steps = 0, untilComplete = False, max_cycles = 0, threaded = False, joinThread = False, callback = None)
@@ -215,3 +221,23 @@ Index of the outer most ring on the circle.
 #### ringSteps
 
 Array of degrees between each pixel for the given ring index.
+
+
+## Class _AnimationQueue_
+
+AnimationQueue automatically handles stepping through queues of animations while being an animation itself, making it very easy to integrate into existing code. It provides all the same methods available on [[BaseAnimation]].
+
+#### \_\_init\_\_
+(led, anims=None)
+
+- **led** - An instance of [[LEDStrip]], [[LEDMatrix]], [[LEDPOV]], or [[LEDCircle]]
+- **anims** - A list of animation class objects to run, can be of any type. If none are given they must be added with [addAnim](#addanim) before calling run().
+
+#### addAnim
+(anim, amt = 1, fps=None, max_steps = 0, untilComplete = False, max_cycles = 0)
+
+- **anim** - Animation class object to add to internal queue
+- **amt** - Same as amt parameter on the [step()](#step) method.
+- **fps** - Framerate to run animation at. If left as None, the framerate given when calling AnimationQueue.run() will be used, allowing for a default framerate across all animations in the queue.
+
+All other parameters are the same as on the base animation [run()](#run) method but you *must* use either max_steps or untilComplete and max_cycles, otherwise the animation with run forever and later animations will never be run!
