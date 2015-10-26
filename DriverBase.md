@@ -66,4 +66,4 @@ Expected total byte count in the display buffer. Currently this is always [numLE
 
 #### \_buf
 
-Where the channel and gamma corrected data is placed by [\_fixData](#_fixdatadata) and what should then be used by [update()](#updatedata) to push to the display. This data buffer is used because some drivers, like [[DriverLPD8806]] require extra data bytes before or after the pixel data and this allows [\_fixData](#_fixdatadata) to just manipulate the pixel data.
+Where the channel and gamma corrected data is placed by [\_fixData](#_fixdatadata) and what should then be used by [update()](#update) to push to the display. This data buffer is used because some drivers, like [[DriverLPD8806]] require extra data bytes before or after the pixel data and this allows [\_fixData](#_fixdatadata) to just manipulate the pixel data.
