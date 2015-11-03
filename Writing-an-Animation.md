@@ -28,9 +28,9 @@ Creating a matrix animation is not much different:
 
 ```python 
 class MatrixTest(BaseMatrixAnim):
-    def __init__(self, led, start=0, end=-1):
+    def __init__(self, led):
         #The base class MUST be initialized by calling super like this
-        super(MatrixTest, self).__init__(led, start, end)
+        super(MatrixTest, self).__init__(led)
         #Create a color array to use in the animation
         self._colors = [colors.Red, colors.Orange, colors.Yellow, colors.Green, colors.Blue, colors.Indigo]
 
