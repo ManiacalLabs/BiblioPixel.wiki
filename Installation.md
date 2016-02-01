@@ -1,5 +1,7 @@
 **NOTE: Python 2.7.x is REQUIRED. BiblioPixel is NOT 3.x compatible!**
 
+**AllPixel Users:** For an AllPixel specific quick start guide with examples, check out the [AllPixel Wiki](https://github.com/ManiacalLabs/AllPixel/wiki/Library-Install-and-Strip-Example)
+
 
 With either installation method, it is recommended (but not necessary) to use [virtualenv](http://docs.python-guide.org/en/latest/dev/virtualenvs/) to isolate the installation.
 
