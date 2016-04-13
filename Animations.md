@@ -64,7 +64,7 @@ Stops the animation immediately even if it is in the middle waiting to start the
 - **max_steps** - How many total steps to run the animation for before automatically quitting. This is incremented on its own and is not effected by amt.
 - **untilComplete** - True/False: Run the animation until [animComplete](#animcomplete) flag is set by the animation itself.
 - **max_cycles** - Only used with untilComplete. If set above 0, the animation will run until [animComplete](#animcomplete) flag has been set that many times.
-- **threaded** - Setting to True will run the animation on a separate thread and return immediately, unless joinThread is set. The script or application must not close while the animation is threaded. **NOTE:** You *cannot* run multiple animations at the same time! They *will not* superimpose one another. Instead it will cause a failure when trying to update the display. This is intended for doing other, *non-animation* things while the animation is running.
+- **threaded** - Setting to True will run the animation on a separate thread and return immediately, unless joinThread is set. The script or application must not close while the animation is threaded. **NOTE:** You *cannot* run multiple animations at the same time! They *will not* superimpose on themselves. Instead it will cause a failure when trying to update the display. This is intended for doing other, *non-animation* things while the animation is running.
 - **joinThread** - If *threaded* is True, setting this to True will run the animation on another thread but run() will *not* return until the animation has completed or is stopped.
 - **callback** - Function to call when the animation completes. untilCompelte or max_cycles must be set.
 
