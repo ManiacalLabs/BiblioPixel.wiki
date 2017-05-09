@@ -1,3 +1,6 @@
+## Notice - Not valid for BiblioPixel 2
+*The following documentation is currently in flux and being updated for the next version of BiblioPixel. For the BiblioPixel v2.x documentation, please see the [BiblioPixel v2.x Wiki](https://github.com/ManiacalLabs/BiblioPixel2/wiki)*
+
 ### Overview
 
 BiblioPixel is a pure Python 2 library for programming light animations. It provides an easy to use, cross-platform, and completely output agnostic framework that greatly eases designing and programming animations for a wide variety of displays.
