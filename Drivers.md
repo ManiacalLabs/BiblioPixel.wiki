@@ -2,6 +2,7 @@ Drivers are what make BiblioPixel so flexible. All the work of generating pixel 
 
 Currently, the included drivers are:
 
+* [[DriverSimPixel]]: A driver that outputs to a WebGL page. For development and standalone applications.
 * [[DriverDummy]]: Outputs to nothing. For testing.
 * [[DriverLPD8806]]: Direct SPI LDP8806 control.
 * [[DriverWS2801]]: Direct SPI WS2801 control.
