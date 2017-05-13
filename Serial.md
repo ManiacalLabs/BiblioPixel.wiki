@@ -1,6 +1,6 @@
-# class _bibliopixel.drivers.serial_driver.DriverSerial_
+# class _bibliopixel.drivers.serial_driver.Serial_
 
-DriverSerial allows for the control of the [AllPixel](http://maniacallabs.com/AllPixel) or any other serial device that implements the same [protocol](#protocol).
+Serial allows for the control of the [AllPixel](http://maniacallabs.com/AllPixel) or any other serial device that implements the same [protocol](#protocol).
 
 #### \_\_init\_\_
 (type, num, dev="", c_order = ChannelOrder.RGB, SPISpeed = 16, gamma = None, restart_timeout = 3, deviceID = None, hardwareID = "1D50:60AB")
@@ -20,7 +20,7 @@ DriverSerial allows for the control of the [AllPixel](http://maniacallabs.com/Al
 
 - **brightness** - 8-bit (0-255) brightness value.
 
-When using DriverSerial, calling setMasterBrightness will attempt to pass along the brightness request to the hardware, if supported. If it is supported in the receiving hardware it will return True, otherwise False.
+When using Serial, calling setMasterBrightness will attempt to pass along the brightness request to the hardware, if supported. If it is supported in the receiving hardware it will return True, otherwise False.
 
 
 ## LED Types

@@ -1,6 +1,6 @@
-# class _bibliopixel.LEDMatrix_
+# class _bibliopixel.Matrix_
 
-LEDMatrix provides methods to control a matrix of pixels, currently with the assumption that the matrix is built from a single, continuous run of 1-dimensional LED strips. See [[Coordinate Mapping|Display-Setup#coordinate-mapping]] for more details. It inherits from [[LEDBase]] and provides all of its public methods and properties.  LEDMatrix actually lives at bibliopixel.led.LEDMatrix but can be accessed at bibiliopixel.LEDMatrix for convenience.
+Matrix provides methods to control a matrix of pixels, currently with the assumption that the matrix is built from a single, continuous run of 1-dimensional LED strips. See [[Coordinate Mapping|Display-Setup#coordinate-mapping]] for more details. It inherits from [[LEDBase]] and provides all of its public methods and properties.  Matrix actually lives at bibliopixel.led.Matrix but can be accessed at bibiliopixel.Matrix for convenience.
 
 #### \_\_init\_\_
 (driver, width = 0, height = 0, coordMap = None, rotation = MatrixRotation.ROTATE_0, vert_flip = False, serpentine = True, threadedUpdate = False, masterBrightness=255, pixelSize=(1,1))
@@ -18,7 +18,7 @@ LEDMatrix provides methods to control a matrix of pixels, currently with the ass
 
 #### set
 (x, y, color)
- 
+
 - **x** - x coordinate of pixel
 - **y** - y coordinate of pixel
 - **color** - RGB tuple, (r,g,b), representing the color to set. If a texture has been set with [[setTexture|#setTexture]], color can be left off or set to None to use the pixel color from the texture instead.

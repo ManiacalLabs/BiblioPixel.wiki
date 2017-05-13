@@ -1,6 +1,6 @@
 #import base classes and driver
 from bibliopixel import *
-from bibliopixel.drivers.visualizer import DriverVisualizer
+from bibliopixel.drivers.visualizer import Visualizer
 
 #import AnimationQueue
 from bibliopixel.animation import AnimationQueue
@@ -11,8 +11,8 @@ from BiblioPixelAnimations.matrix.GameOfLife import GameOfLife
 from BiblioPixelAnimations.matrix.pinwheel import Pinwheel
 
 #load driver and controller and animation queue
-driver = DriverVisualizer(width=10, height=10, stayTop=True)
-led = LEDMatrix(driver)
+driver = Visualizer(width=10, height=10, stayTop=True)
+led = Matrix(driver)
 anim = AnimationQueue(led)
 
 #Load animations into Queue

@@ -19,7 +19,7 @@ BaseAnimation serves as the basis for [BaseStripAnim](#class-basestripanim) and 
 #### \_\_init\_\_
 (led)
 
-- **led** - An instance of [[LEDMatrix]] or [[LEDStrip]]
+- **led** - An instance of [[Matrix]] or [[Strip]]
 
 
 #### preRun
@@ -74,7 +74,7 @@ Stops the animation immediately even if it is in the middle waiting to start the
 
 #### \_led
 
-Instance of [[LEDMatrix]] or [[LEDStrip]] that was passed into the animation.
+Instance of [[Matrix]] or [[Strip]] that was passed into the animation.
 
 #### \_step
 
@@ -91,12 +91,12 @@ Set to True to flag the animation sequence as complete and use with the untilCom
 
 ## Class _BaseStripAnim_
 
-BaseStripAnim is the basis for any animation that runs with an instance of [[LEDStrip]] and provides all the same methods and properties as [BaseAnimation](#class-baseanimation) plus those below.
+BaseStripAnim is the basis for any animation that runs with an instance of [[Strip]] and provides all the same methods and properties as [BaseAnimation](#class-baseanimation) plus those below.
 
 #### \_\_init\_\_
 (led, start=0, end=-1)
 
-- **led** - An instance of [[LEDStrip]]
+- **led** - An instance of [[Strip]]
 - **start** - Pixel index to start the animation at, defaults to 0
 - **end** -  Pixel index to end the animation at. It left at -1, it will default to the last pixel on the strip.
 
@@ -121,12 +121,12 @@ The calculated size of the total animation space, (_end - _start)
 
 ## Class _BaseMatrixAnim_
 
-BaseStripAnimation is the basis for any animation that runs with an instance of [[LEDStrip]] and provides all the same methods and properties as [BaseAnimation](#class-baseanimation) plus those below.
+BaseStripAnimation is the basis for any animation that runs with an instance of [[Strip]] and provides all the same methods and properties as [BaseAnimation](#class-baseanimation) plus those below.
 
 #### \_\_init\_\_
 (led, width=0, height=0, startX=0, startY=0)
 
-- **led** - An instance of [[LEDMatrix]]
+- **led** - An instance of [[Matrix]]
 - **width** - Width of the pixel matrix. If 0, width will be retrieved from the led instance.
 - **height** - Height of the pixel matrix. If 0, height will be retrieved from the led instance.
 - **startX** - X coordinate to start the animation at.
@@ -162,7 +162,7 @@ BaseGameAnim is the basis for interactive animations and inherits from [BaseMatr
 #### \_\_init\_\_
 (led, inputDev)
 
-- **led** - An instance of [[LEDMatrix]]
+- **led** - An instance of [[Matrix]]
 - **inputDev** - An input device class object that inherits from [[BaseGamePad|GamePad#class-basegamepad]]. This is required to get control input for the animation.
 
 #### checkSpeed
@@ -193,12 +193,12 @@ This **MUST** be called inside of the animation [step()](#step) method. It is ke
 
 ## Class _BaseCircleAnim_
 
-BaseCircleAnim is the basis for any animation that runs with an instance of [[LEDCircle]] and provides all the same methods and properties as [BaseAnimation](#class-baseanimation) plus those below.
+BaseCircleAnim is the basis for any animation that runs with an instance of [[Circle]] and provides all the same methods and properties as [BaseAnimation](#class-baseanimation) plus those below.
 
 #### \_\_init\_\_
 (led)
 
-- **led** - An instance of [[LEDCircle]]
+- **led** - An instance of [[Circle]]
 
 Note: The start and end parameters must be respected by the inheriting animation for them to do anything.
 
@@ -208,11 +208,11 @@ In addition to the properties provided by [BaseAnimation](#class-baseanimation),
 
 #### rings
 
-Array of the ring mapping provided to the [[LEDCircle]] instance.
+Array of the ring mapping provided to the [[Circle]] instance.
 
 #### ringCount
 
-Total number of rings, as passed to the [[LEDCircle]] instance.
+Total number of rings, as passed to the [[Circle]] instance.
 
 #### lastRing
 
@@ -230,7 +230,7 @@ AnimationQueue automatically handles stepping through queues of animations while
 #### \_\_init\_\_
 (led, anims=None)
 
-- **led** - An instance of [[LEDStrip]], [[LEDMatrix]], [[LEDPOV]], or [[LEDCircle]]
+- **led** - An instance of [[Strip]], [[Matrix]], [[POV]], or [[Circle]]
 - **anims** - A list of animation class objects to run, can be of any type. If none are given they must be added with [addAnim](#addanim) before calling run().
 
 #### addAnim

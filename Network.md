@@ -1,16 +1,16 @@
-# class _bibliopixel.drivers.network.DriverNetwork_
+# class _bibliopixel.drivers.network.Network_
 
-DriverNetwork allows sending LED data as TCP packets over the network to any device running a [[NetworkReceiver]] instance or any other receiver that implements the same [protocol](#protocol). Using this class is completely abstracted from the actual hardware being controlled, which is handled instead on the receiving end. It can be used with both [[LEDStrip]] and [[LEDMatrix]]. Usage is as follows:
+Network allows sending LED data as TCP packets over the network to any device running a [[NetworkReceiver]] instance or any other receiver that implements the same [protocol](#protocol). Using this class is completely abstracted from the actual hardware being controlled, which is handled instead on the receiving end. It can be used with both [[Strip]] and [[Matrix]]. Usage is as follows:
 
 ```python
 #receiver.py
 from bibliopixel.drivers.network_receiver import NetworkReceiver
 from bibliopixel.drivers.LPD8806 import *
-from bibliopixel.led import LEDStrip
+from bibliopixel.led import Strip
 
 #must init with same number of pixels as sender
-driver = DriverLPD8806(100)
-led = LEDStrip(driver)
+driver = LPD8806(100)
+led = Strip(driver)
 
 receiver = NetworkReceiver(led)
 receiver.start() #returns immediately, must loop or do other work
@@ -18,12 +18,12 @@ receiver.start() #returns immediately, must loop or do other work
 
 ```python
 #sender.py
-from bibliopixel.drivers.network import DriverNetwork
-from bibliopixel.led import LEDStrip
+from bibliopixel.drivers.network import Network
+from bibliopixel.led import Strip
 
 #must init with same number of pixels as receiver
-driver = DriverNetwork(100, host = "192.168.1.18")
-led = LEDStrip(driver)
+driver = Network(100, host = "192.168.1.18")
+led = Strip(driver)
 
 #run animations here
 ```
@@ -32,8 +32,8 @@ led = LEDStrip(driver)
 (num = 0, width = 0, height = 0, host = "localhost", port = 3142)
 
 - **num** - Number of pixels to be controlled.
-- **width** - Width of matrix, optional. Automatically passed to [[LEDMatrix]].
-- **height** - Height of matrix, optional. Automatically passed to [[LEDMatrix]].
+- **width** - Width of matrix, optional. Automatically passed to [[Matrix]].
+- **height** - Height of matrix, optional. Automatically passed to [[Matrix]].
 - **host** - Network name or IP address of the receiver to connect to.
 - **port** - Port number to use. Only need to change if port is already in use on the receiving system or if using multiple receivers.
 
@@ -42,7 +42,7 @@ led = LEDStrip(driver)
 
 - **brightness** - 8-bit (0-255) brightness value.
 
-When using DriverNework, calling setMasterBrightness will attempt to pass along the brightness request to the receiving end and, in turn, along to the hardware, if supported. If it is supported in the receiving hardware it will return True, otherwise False.
+When using Nework, calling setMasterBrightness will attempt to pass along the brightness request to the receiving end and, in turn, along to the hardware, if supported. If it is supported in the receiving hardware it will return True, otherwise False.
 
 ## Protocol
 

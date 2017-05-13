@@ -26,7 +26,7 @@ This animation displays successive colors from self.\_colors every time [[step()
 
 Creating a matrix animation is not much different:
 
-```python 
+```python
 class MatrixTest(BaseMatrixAnim):
     def __init__(self, led):
         #The base class MUST be initialized by calling super like this
@@ -44,6 +44,6 @@ class MatrixTest(BaseMatrixAnim):
 
 [[img/matrix_test.gif]]
 
-As you can see, the basics are no different other than [[self._led|Animations#_led]] is an [[LEDMatrix]] instance instead of [[LEDStrip]], so matrix functions like [[drawRect|LEDMatrix#drawrectx-y-w-h-color]] are available for use.
+As you can see, the basics are no different other than [[self._led|Animations#_led]] is an [[Matrix]] instance instead of [[Strip]], so matrix functions like [[drawRect|Matrix#drawrectx-y-w-h-color]] are available for use.
 
-The [[update()|LEDBase#update]] method of [[LEDStrip]] and [[LEDMatrix]] _**must not**_ be called from inside the [[step()|Animations#stepamt--1]] method as it will automatically be called by [[run()|Animations#runamt--1-fpsnone-sleepnone-max_steps--0-untilcomplete--false-max_cycles--0]].
+The [[update()|LEDBase#update]] method of [[Strip]] and [[Matrix]] _**must not**_ be called from inside the [[step()|Animations#stepamt--1]] method as it will automatically be called by [[run()|Animations#runamt--1-fpsnone-sleepnone-max_steps--0-untilcomplete--false-max_cycles--0]].

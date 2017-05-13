@@ -35,9 +35,9 @@ The source package also includes the following utility scripts in the util direc
 
 While not absolutely needed for all scenarios, the following packages may be required:
 
-* pillow - Used for the [[image|Image Module]] and [[DriverImageSequence]] modules.
-* py-spidev - Used for [[DriverSPIBase]], [[DriverLPD8806]], and [[DriverWS2801]]. Provides direct SPI port access on the Raspberry Pi, BeagleBone Black, and similar. Not absolutely required but increases performance. __*Will not install on Windows or Mac OS! There is no SPI port available on such systems.*__
-* pyserial - Used for [[DriverSerial]] to access serial (COM) ports.
+* pillow - Used for the [[image|Image Module]] and [[ImageSequence]] modules.
+* py-spidev - Used for [[DriverSPIBase]], [[LPD8806]], and [[WS2801]]. Provides direct SPI port access on the Raspberry Pi, BeagleBone Black, and similar. Not absolutely required but increases performance. __*Will not install on Windows or Mac OS! There is no SPI port available on such systems.*__
+* pyserial - Used for [[Serial]] to access serial (COM) ports.
 
 These packages can be installed via:
 
@@ -69,7 +69,7 @@ If running the above command under Windows or Mac OS, the *spidev* installation 
 
 #### tkinter
 
-[[DriverVisualizer]] requires [tkinter](https://wiki.python.org/moin/TkInter) which is pre-installed with python in most situations, but does not come pre-installed on some versions of Linux. If you see the error:
+[[Visualizer]] requires [tkinter](https://wiki.python.org/moin/TkInter) which is pre-installed with python in most situations, but does not come pre-installed on some versions of Linux. If you see the error:
 
 ```
 ImportError: No module named _tkinter, please install the python-tk package

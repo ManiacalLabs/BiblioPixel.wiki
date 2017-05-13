@@ -2,16 +2,16 @@ Drivers are what make BiblioPixel so flexible. All the work of generating pixel 
 
 Currently, the included drivers are:
 
-* [[DriverSimPixel]]: A driver that outputs to a WebGL page. For development and standalone applications.
-* [[DriverDummy]]: Outputs to nothing. For testing.
-* [[DriverLPD8806]]: Direct SPI LDP8806 control.
-* [[DriverWS2801]]: Direct SPI WS2801 control.
-* [[DriverAPA102]]: Direct SPI APA102 control.
-* [[DriverNetwork]]: For interfacing with hardware connected to another device on the network.
-* [[DriverSerial]]: For interfacing with serial controllers, like the [AllPixel](http://maniacallabs.com/AllPixel).
-* [[DriverImageSequence]]: Outputs each frame to an image.   
-* [[DriverHue]]: Control of Philips Hue lights.
-* [[DriverPiWS281X]]: Raspberry Pi-only driver for PiWS281X hardware.
+* [[SimPixel]]: A driver that outputs to a WebGL page. For development and standalone applications.
+* [[Dummy]]: Outputs to nothing. For testing.
+* [[LPD8806]]: Direct SPI LDP8806 control.
+* [[WS2801]]: Direct SPI WS2801 control.
+* [[APA102]]: Direct SPI APA102 control.
+* [[Network]]: For interfacing with hardware connected to another device on the network.
+* [[Serial]]: For interfacing with serial controllers, like the [AllPixel](http://maniacallabs.com/AllPixel).
+* [[ImageSequence]]: Outputs each frame to an image.
+* [[Hue]]: Control of Philips Hue lights.
+* [[PiWS281X]]: Raspberry Pi-only driver for PiWS281X hardware.
 
 These are all very useful, but what makes the driver system even more useful is the ability to write your own. This is made easy by the [[DriverBase]] base-class, for example:
 
@@ -38,11 +38,11 @@ The above is all that is needed for a working driver, aside from the actual impl
 ```python
 from bibliopixel.drivers.spi_driver_base import *
 
-class DriverWS2801(DriverSPIBase):
+class WS2801(DriverSPIBase):
     def __init__(self, num, c_order = ChannelOrder.RGB, use_py_spi = True, dev="/dev/spidev0.0", SPISpeed = 1, gamma = None):
         if SPISpeed > 1 or SPISpeed <= 0:
             raise ValueError("WS2801 requires an SPI speed no greater than 1MHz or SPI speed was set <= 0")
-        super(DriverWS2801, self).__init__(num, c_order = c_order, use_py_spi = use_py_spi, dev = dev, SPISpeed = SPISpeed, gamma)
+        super(WS2801, self).__init__(num, c_order = c_order, use_py_spi = use_py_spi, dev = dev, SPISpeed = SPISpeed, gamma)
 ```
 
 The WS2801 chipset has a very simple protocol so no changes to the update() method are needed. All the hard work of SPI setup and communication is handled by [[DriverSPIBase]]. If a more complicated data format is needed, modify the data buffer in \_\_init\_\_() or override update() and modify [[self._buf|DriverBase#_buf]] before calling [[self._sendData()|driverspibase#_senddata]], which is normally called automatically in the default update() implementation.

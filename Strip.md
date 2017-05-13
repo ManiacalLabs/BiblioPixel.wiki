@@ -1,6 +1,6 @@
-# class _bibliopixel.LEDStrip_
+# class _bibliopixel.Strip_
 
-LEDStrip provides methods to control a single, 1-dimensional LED strip. It inherits from [[LEDBase]] and provides all of its public methods and properties.  LEDStrip actually lives at bibliopixel.led.LEDStrip but can be accessed at bibiliopixel.LEDStrip for convenience.
+Strip provides methods to control a single, 1-dimensional LED strip. It inherits from [[LEDBase]] and provides all of its public methods and properties.  Strip actually lives at bibliopixel.led.Strip but can be accessed at bibiliopixel.Strip for convenience.
 
 #### \_\_init\_\_
 (driver, threadedUpdate=False, masterBrightness=255, pixelWidth=1)
@@ -27,7 +27,7 @@ Set value of pixel to given color.
 Returns RGB tuple, (r,g,b), if pixel is in bounds. Otherwise returns (0,0,0).
 
 
-#### fill 
+#### fill
 (color, start=0, end=-1)
 
 - **color** - RGB tuple, (r,g,b), representing the color to fill.

@@ -1,6 +1,6 @@
 # Module _image_
 
-The image module provides tools for displaying images on a matrix and therefore is only useful with [[LEDMatrix]] instances. This module requires that [Pillow](https://pillow.readthedocs.org/en/latest/) (a fork of PIL; Python Imaging Library) be installed. If not already installed, the easiest way to obtain Pillow is through pip:
+The image module provides tools for displaying images on a matrix and therefore is only useful with [[Matrix]] instances. This module requires that [Pillow](https://pillow.readthedocs.org/en/latest/) (a fork of PIL; Python Imaging Library) be installed. If not already installed, the easiest way to obtain Pillow is through pip:
 
 ```
 pip install pillow
@@ -9,7 +9,7 @@ pip install pillow
 ### showImage
 (led, imagePath = "", imageObj = None, offset = (0,0), bgcolor = colors.Off, brightness = 255)
 
-- **led** - An [[LEDMatrix]] instance
+- **led** - An [[Matrix]] instance
 - **imagePath** - A full or relative path to the image to load (PNG, JPEG, or BMP).
 - **imageObj** - A pre-loaded Pillow [Image](https://pillow.readthedocs.org/en/latest/reference/Image.html) instance.
 - **offset** - Placement offset of the top-left corner of the image, in (x,y) coordinate tuple.
@@ -21,13 +21,13 @@ showImage() will load a static image and display it on the matrix. To decrease l
 ```python
 import bibliopixel.image as image
 image.showImage(led, "test.png", bgcolor = (64, 64, 64))
-#displays test.png with background of 25% white 
+#displays test.png with background of 25% white
 ```
 
 ### loadImage
 (led, imagePath = "", imageObj = None, offset = (0,0), bgcolor = colors.Off, brightness = 255)
 
-loadImage is nearly identical to [showImage](#showimage) - all input parameters are identical - except that it returns an image buffer as a 2D list of color tuples instead of writing it directly to the display. An [[LEDMatrix]] instance is still passed in so that it can gather details about the display size and process the image accordingly. Mainly intended for use with [[setTexture()|LEDMatrix#settexture]].
+loadImage is nearly identical to [showImage](#showimage) - all input parameters are identical - except that it returns an image buffer as a 2D list of color tuples instead of writing it directly to the display. An [[Matrix]] instance is still passed in so that it can gather details about the display size and process the image accordingly. Mainly intended for use with [[setTexture()|Matrix#settexture]].
 
 ## Class _ImageAnim_
 

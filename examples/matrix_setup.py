@@ -1,11 +1,11 @@
 #Load driver for your hardware, visualizer just for example
-from bibliopixel.drivers.visualizer import DriverVisualizer
-driver = DriverVisualizer(width = 10, height = 10, stayTop = True)
+from bibliopixel.drivers.visualizer import Visualizer
+driver = Visualizer(width = 10, height = 10, stayTop = True)
 
-#load the LEDMatrix class
+#load the Matrix class
 from bibliopixel.led import *
 #change rotation and vert_flip as needed by your display
-led = LEDMatrix(driver, rotation = MatrixRotation.ROTATE_0, vert_flip = False)
+led = Matrix(driver, rotation = MatrixRotation.ROTATE_0, vert_flip = False)
 
 #load calibration test animation
 from bibliopixel.animation import MatrixCalibrationTest

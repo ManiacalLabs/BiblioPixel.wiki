@@ -1,8 +1,8 @@
-# class _bibliopixel.LEDCircle_
+# class _bibliopixel.Circle_
 
-LEDCircle provides methods to control pixels arranged in concentric circles. It inherits from [[LEDBase]] and provides all of its public methods and properties.  LEDCircle actually lives at bibliopixel.led.LEDStrip but can be accessed at bibiliopixel.LEDCircle for convenience.
+Circle provides methods to control pixels arranged in concentric circles. It inherits from [[LEDBase]] and provides all of its public methods and properties.  Circle actually lives at bibliopixel.led.Strip but can be accessed at bibiliopixel.Circle for convenience.
 
-Unlike [[LEDStrip]] or [[LEDMatrix]], the pixels on a circular display are *not* accessed by index or (x,y) coordinate. Instead, a [polar coordinate](http://en.wikipedia.org/wiki/Polar_coordinate_system) system is used. While it may seem odd at first, it's much easy to specify the pixels by:
+Unlike [[Strip]] or [[Matrix]], the pixels on a circular display are *not* accessed by index or (x,y) coordinate. Instead, a [polar coordinate](http://en.wikipedia.org/wiki/Polar_coordinate_system) system is used. While it may seem odd at first, it's much easy to specify the pixels by:
 
 - Ring: Index of the concentric ring on the circle. The center point (or smallest ring) is index 0 and the indices count up from there to the outer-most ring.
 
@@ -29,7 +29,7 @@ rings = [
     [92,131],   #7
     [48,91],    #8
     [0,47],     #9 - Outer most ring
-] 
+]
 ```
 - **maxAngleDiff** - Maximum angle the resolved pixel can be from the given angle. If outside of that range (in either direction) the pixel will be dropped. Setting to 0 (default) means to limit.
 - **rotation** - Degrees (-359 through 359) to rotate entire display by.
@@ -68,7 +68,7 @@ Returns RGB tuple, (r,g,b), if pixel is in bounds. Otherwise returns (0,0,0).
 - **angle** - Angle (0-359) of pixel on the circle. Nearest pixel to that angle, rounded down, will be chosen.
 - **color** - RGB tuple, (r,g,b), representing the color to draw.
 - **startRing** - Index of the ring where the line should start.
-- **endRing** - Index of the ring where the line should stop. Defaults to [[lastRing|LEDCircle#lastring]].
+- **endRing** - Index of the ring where the line should stop. Defaults to [[lastRing|Circle#lastring]].
 
 Draws a line along a given angle from startRing to endRing, in the given color
 

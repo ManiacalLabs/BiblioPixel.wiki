@@ -6,8 +6,8 @@ DriverBase provides the framework on which driver classes build. It cannot be us
 (num, width = 0, height = 0, c_order = ChannelOrder.RGB, gamma = None)
 
 - **num** - Number of pixels to be controlled.
-- **width** - Optional: Width of matrix display. If using [[LEDMatrix]], its width property will automatically be set from this value.
-- **height** - Optional: Height of matrix display. If using [[LEDMatrix]], its height property will automatically be set from this value.
+- **width** - Optional: Width of matrix display. If using [[Matrix]], its width property will automatically be set from this value.
+- **height** - Optional: Height of matrix display. If using [[Matrix]], its height property will automatically be set from this value.
 - **c_order** - Optional: Channel order used by the attached display. Can be any of the six options in the ChannelOrder class. See [[Channel Order|Display-Setup#channel-order]] for more details.
 - **gamma** - 256 value gamma correction list. The list _MUST_ contain 256 8-bit integer values. Predefined corrections lists can be found in [[bibliopixel.gamma|Gamma-Correction]]
 
@@ -18,7 +18,7 @@ For new drivers that inherit from DriverBase, only the num parameter needs to be
 
 - **data** - Pixel data in the format [R0, G0, B0, R1, G1, B1, ...]
 
-The driver update() method is automatically called by the update() method of [[LEDStrip]] or [[LEDMatrix]]. This method _MUST_ be implemented by new driver classes and is where the pixel data should be pushed to the display.
+The driver update() method is automatically called by the update() method of [[Strip]] or [[Matrix]]. This method _MUST_ be implemented by new driver classes and is where the pixel data should be pushed to the display.
 
 
 #### setMasterBrightness
@@ -26,7 +26,7 @@ The driver update() method is automatically called by the update() method of [[L
 
 - **brightness** - 8-bit (0-255) brightness value.
 
-This method only need be implemented by new drivers if it is for a device that supports brightness control in hardware. If it is implemented, the method must return true to inform [[LEDStrip]] or [[LEDMatrix]] that brightness control has been passed off to the driver. When [setMasterBrightness](LEDBase#setmasterbrightnessbright) is called on [[LEDStrip]] or [[LEDMatrix]], it will first check if the driver supports it and, if not, will fall back to scaling colors internally.
+This method only need be implemented by new drivers if it is for a device that supports brightness control in hardware. If it is implemented, the method must return true to inform [[Strip]] or [[Matrix]] that brightness control has been passed off to the driver. When [setMasterBrightness](DriverBase#setmasterbrightnessbright) is called on [[Strip]] or [[Matrix]], it will first check if the driver supports it and, if not, will fall back to scaling colors internally.
 
 
 #### \_fixData
@@ -66,4 +66,4 @@ Expected total byte count in the display buffer. Currently this is always [numLE
 
 #### \_buf
 
-Where the channel and gamma corrected data is placed by [\_fixData](#_fixdatadata) and what should then be used by [update()](#update) to push to the display. This data buffer is used because some drivers, like [[DriverLPD8806]] require extra data bytes before or after the pixel data and this allows [\_fixData](#_fixdatadata) to just manipulate the pixel data.
+Where the channel and gamma corrected data is placed by [\_fixData](#_fixdatadata) and what should then be used by [update()](#update) to push to the display. This data buffer is used because some drivers, like [[LPD8806]] require extra data bytes before or after the pixel data and this allows [\_fixData](#_fixdatadata) to just manipulate the pixel data.

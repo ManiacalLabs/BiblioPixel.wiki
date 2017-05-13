@@ -1,10 +1,10 @@
 #Load driver for your hardware, visualizer just for example
-from bibliopixel.drivers.visualizer import DriverVisualizer
-driver = DriverVisualizer(num = 10)
+from bibliopixel.drivers.visualizer import Visualizer
+driver = Visualizer(num = 10)
 
-#load the LEDStrip class
+#load the Strip class
 from bibliopixel.led import *
-led = LEDStrip(driver)
+led = Strip(driver)
 
 #load channel test animation
 from bibliopixel.animation import StripChannelTest
@@ -15,4 +15,3 @@ try:
 except KeyboardInterrupt:
 	led.all_off()
 	led.update()
-

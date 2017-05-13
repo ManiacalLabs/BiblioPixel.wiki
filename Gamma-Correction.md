@@ -15,11 +15,11 @@ To use these gamma corrections with a driver that supports them, simple load the
 
 ```python
 #from bibliopixel.gamma
-driver = DriverSerial(type = LEDTYPE.WS2801, num = 12, gamma = bibliopixel.gamma.WS2801)
+driver = Serial(type = LEDTYPE.WS2801, num = 12, gamma = bibliopixel.gamma.WS2801)
 #manual entry
-driver = DriverSerial(type = LEDTYPE.WS2801, num = 12, gamma = [int(pow(float(i) / 255.0, 2.5) * 255.0) for i in range(256)])
+driver = Serial(type = LEDTYPE.WS2801, num = 12, gamma = [int(pow(float(i) / 255.0, 2.5) * 255.0) for i in range(256)])
 ```
 
 Valid values currently in bibliopixel.gamma are: LPD8806, WS2801, SM16716, LPD6803, WS2812B, WS2812, NEOPIXEL.
 
-The [[DriverLPD8806]] and [[DriverWS2801]] classes automatically apply the correct gamma correction.
+The [[LPD8806]] and [[WS2801]] classes automatically apply the correct gamma correction.

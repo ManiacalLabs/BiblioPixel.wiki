@@ -17,10 +17,10 @@ numFrames = 100
 
 drivers = []
 for i in range(1, driverCount+1):
-	#drivers.append(DriverVisualizer(width=w, height=h, port=1610+i, pixelSize = 8, stayTop=True))
-	drivers.append(DriverSerial(ledtype, w*h, deviceID = i, SPISpeed = 2))
+	#drivers.append(Visualizer(width=w, height=h, port=1610+i, pixelSize = 8, stayTop=True))
+	drivers.append(Serial(ledtype, w*h, deviceID = i, SPISpeed = 2))
 
-#load the LEDMatrix class
+#load the Matrix class
 from bibliopixel.led import *
 import bibliopixel.colors as colors
 #change rotation and vert_flip as needed by your display
@@ -28,7 +28,7 @@ build = MultiMapBuilder()
 for d in drivers:
 	build.addRow(mapGen(w,h,rotation=MatrixRotation.ROTATE_0))
 
-led = LEDMatrix(driver = drivers, threadedUpdate = True, width = w, height = h*len(drivers), coordMap=build.map)
+led = Matrix(driver = drivers, threadedUpdate = True, width = w, height = h*len(drivers), coordMap=build.map)
 
 try:
 	from matrix_animations import *
@@ -49,4 +49,3 @@ except KeyboardInterrupt:
 led.all_off()
 led.update()
 time.sleep(1)
-

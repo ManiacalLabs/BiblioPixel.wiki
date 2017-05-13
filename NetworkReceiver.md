@@ -1,16 +1,16 @@
 # class _bibliopixel.drivers.network_receiver.NetworkReceiver_
 
-NetworkReceiver allows receiving LED data as TCP packets over the network from [[DriverNetwork]] or any other sender that implements the same [[protocol|DriverNetwork#protocol]]. Usage is as follows:
+NetworkReceiver allows receiving LED data as TCP packets over the network from [[Network]] or any other sender that implements the same [[protocol|Network#protocol]]. Usage is as follows:
 
-```python 
+```python
 #receiver.py
 from bibliopixel.drivers.network_receiver import NetworkReceiver
 from bibliopixel.drivers.LPD8806 import *
-from bibliopixel.led import LEDStrip
+from bibliopixel.led import Strip
 
 #must init with same number of pixels as sender
-driver = DriverLPD8806(100)
-led = LEDStrip(driver)
+driver = LPD8806(100)
+led = Strip(driver)
 
 receiver = NetworkReceiver(led)
 receiver.start() #returns immediately, must loop or do other work
@@ -18,19 +18,19 @@ receiver.start() #returns immediately, must loop or do other work
 
 ```python
 #sender.py
-from bibliopixel.drivers.network import DriverNetwork
-from bibliopixel.led import LEDStrip
+from bibliopixel.drivers.network import Network
+from bibliopixel.led import Strip
 
 #must init with same number of pixels as receiver
-driver = DriverNetwork(100, host = "192.168.1.18")
-led = LEDStrip(driver)
+driver = Network(100, host = "192.168.1.18")
+led = Strip(driver)
 
 #run animations here
 ```
 
 #### \_\_init\_\_(led, port = 3142, interface = '0.0.0.0')
 
-- **led** - Instance of [[LEDStrip]] or [[LEDMatrix]] to send the received LED data to.
+- **led** - Instance of [[Strip]] or [[Matrix]] to send the received LED data to.
 - **port** - Port number to use. Only need to change if port is already in use or if using multiple receivers.
 - **interface** - Network interface for the receiver to listen on. By default all available interfaces are used. Set this to 'localhost' to only accept connections from the current system.
 

@@ -1,6 +1,6 @@
-# class _bibliopixel.drivers.image_sequence.DriverImageSequence_
+# class _bibliopixel.drivers.image_sequence.ImageSequence_
 
-DriverImageSequence is a crude driver, designed primarily for the creation of this documentation. It is in a "good enough" state now and will likely be updated in the future if the need presents itself.
+ImageSequence is a crude driver, designed primarily for the creation of this documentation. It is in a "good enough" state now and will likely be updated in the future if the need presents itself.
 
 Its main purpose to to output each generated frame to an image file on disk. If desired, the sequence of images can then be processed into an animated GIF with a tool like ImageMagick. There is no preservation of the timing between each frame since it, currently, does not output directly to a GIF, only separate PNG files.
 
@@ -8,8 +8,8 @@ Its main purpose to to output each generated frame to an image file on disk. If 
 (num = 0, width = 0, height = 0, pixelSize = 10)
 
 - **num** - Number of pixels to be displayed.
-- **width** - Optional: Width of display buffer. If using [[LEDMatrix]], its width property will automatically be set from this value.
-- **height** - Optional: Height of display buffer. If using [[LEDMatrix]], its height property will automatically be set from this value.
+- **width** - Optional: Width of display buffer. If using [[Matrix]], its width property will automatically be set from this value.
+- **height** - Optional: Height of display buffer. If using [[Matrix]], its height property will automatically be set from this value.
 - **pixelSize** - Width and height to render each pixel in the final image. Effectively a scale value for the image output.
 
 #### writeSequence
