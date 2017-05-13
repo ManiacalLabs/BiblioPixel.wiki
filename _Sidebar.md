@@ -17,7 +17,6 @@
     * [[Device ID]]
 * [[DriverSPIBase]]
 * [[DriverSimPixel]]
-* [[DriverVisualizer]]
 * [[DriverWS2801]]
 
 ###### LED Display Classes
