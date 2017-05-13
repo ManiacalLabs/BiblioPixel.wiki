@@ -18,6 +18,8 @@
 * [[DriverSPIBase]]
 * [[DriverSimPixel]]
 * [[DriverWS2801]]
+* [[DriverPiWS281X]]
+
 
 ###### LED Display Classes
 * [[LEDBase]]
