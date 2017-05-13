@@ -9,9 +9,9 @@ Currently, the included drivers are:
 * [[DriverAPA102]]: Direct SPI APA102 control.
 * [[DriverNetwork]]: For interfacing with hardware connected to another device on the network.
 * [[DriverSerial]]: For interfacing with serial controllers, like the [AllPixel](http://maniacallabs.com/AllPixel).
-* [[DriverVisualizer]]: Provides a cross-platform UI for simulating LED displays.   
 * [[DriverImageSequence]]: Outputs each frame to an image.   
-* [[DriverHue]]: Control of Philips Hue lights.     
+* [[DriverHue]]: Control of Philips Hue lights.
+* [[DriverPiWS281X]]: Raspberry Pi-only driver for PiWS281X hardware.
 
 These are all very useful, but what makes the driver system even more useful is the ability to write your own. This is made easy by the [[DriverBase]] base-class, for example:
 
