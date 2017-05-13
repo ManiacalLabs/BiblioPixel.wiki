@@ -16,6 +16,7 @@
 * [[DriverSerial]]
     * [[Device ID]]
 * [[DriverSPIBase]]
+* [[DriverSimPixel]]
 * [[DriverVisualizer]]
 * [[DriverWS2801]]
 
