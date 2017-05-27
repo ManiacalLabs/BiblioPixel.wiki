@@ -4,9 +4,9 @@
 * [[Display Setup]]
 * [[SPI Setup]]
 
-##### Key Concepts
-* The [[Bibliopixel Program]]
-* [[Projects]]
+##### [[How BiblioPixel works]]
+* BiblioPixel [[Projects]]
+* The [[bibliopixel Program]]
 
 ###### [[Drivers]]
 * [[APA102]]
