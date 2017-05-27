@@ -5,6 +5,7 @@
 * [[SPI Setup]]
 
 ##### [[How BiblioPixel works]]
+* [[Using BiblioPixel]]
 * BiblioPixel [[Projects]]
 * [The `bibliopixel` program.](BibliopixelProgram)
 
