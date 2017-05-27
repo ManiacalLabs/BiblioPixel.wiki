@@ -10,4 +10,4 @@ A BiblioPixel program has exactly one `Driver`, one `LED`, and one top-level `An
 
 The BiblioPixel system has drivers for all popular LED strip types, including RGB and mono strips, but also for raw serial port drivers, Philips Hue lights.  For all your prototyping and entertainment needs, BiblioPixel comes with a fast, customizable WebGL visualizer named `SimPixel` that runs immediately in the browser without any plug-in or installation step.
 
-[Next page.](Projects)
+[Next page.](Writing a BiblioPixel project)
