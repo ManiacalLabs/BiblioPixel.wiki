@@ -1,6 +1,6 @@
 BiblioPixel has three key data structures:  `Driver`, `LED` and `Animation`.
 
-* A `Driver` communicates with the hardware or software that actually lights up.
+* A `Driver` communicates with the actual lights or software visualizations.
 
 * An `LED` represents the geometry of those lights.
 
