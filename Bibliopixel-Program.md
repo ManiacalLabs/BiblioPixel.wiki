@@ -19,112 +19,13 @@ and hitting return.
 The possible commands at this writing are `all_pixel`, `devices`, `demo`,
 `help`, and `run` and they fit into four categories:
 
-* Project: `bibliopixel run` runs BiblioPixel projects.
+* [Project](Project-Commands): `bibliopixel run` runs BiblioPixel projects.
 
-* Demo: `bibliopixel demo` runs premade demos in your browser.
+* [Demo](Demo-Commands): `bibliopixel demo` runs premade demos in your browser.
 
-* Hardware: `bibliopixel all_pixel` and `bibliopixel devices` discover and list devices.
+* [Hardware](Hardware-Commands): `bibliopixel all_pixel` and `bibliopixel devices` discover and list devices.
 
-* Help: `bibliopixel help` gives detailed instructions for each command.
-
-
-Project commands
-----
-
-For more information about projects, see [here](Projects.md).
-
-There are two Project commands: `run` and `clear_cache`.
-
-----
-
-`bibliopixel run <project file>`
-
-Runs a project found in a file.  You can use
-
-* Files in to your current directory (e.g. `bibliopixel run flashy.json`)
-* Files relative to your current directory (e.g. `bibliopixel run ../tricks/magic.json`)
-* Absolute paths (e.g. `bibliopixel run /home/stuff/black.json`)
-* User-relative paths (e.g. `bibliopixel run ~/my-lites.json`)
-* Web paths (e.g. `bibliopixel run https://github.com/ManiacalLabs/BiblioPixel/blob/dev/test/project.json`)
-
----
-
-`bibliopixel clear_cache`
-
-Clears the gitty cache of Python projects downloaded from public git repositories.  See [[BiblioPixel Paths]] for more information on gitty.
-
----
-
-Demo command
-----
-
-The BiblioPixel system comes with many demos.  All of these use the SimPixel
-WebGL driver, which means that you can execute them on any computer, even if
-you don't have any lighting hardware.
-
-----
-
-
-`bibliopixel demo`
-
-Lists all the demos and runs a random one.
-
----
-
-`bibliopixel demo list`
-
-Lists all the demos.
-
----
-
-`bibliopixel demo <demo name>`
-
-Runs one of the BiblioPixel demos by name.
-
-Example: `bibliopixel demo bloom`
-
----
-
-
-Hardware commands
-----
-
-BiblioPixel's hardware commands allow you to discover and list Maniacal Lab's
-AllPixel hardware interfaces, or generic serial port interfaces.
-
----
-
-`bibliopixel all_pixel`
-
-TBD
-
----
-
-`bibliopixel devices`
-
-TBD
-
----
-
-
-Help command
-----
-
-The `bibliopixel` program comes with online help.
-
-`bibliopixel help`
-
-Prints general help for the `bibliopixel` program.
-
----
-
-`bibliopixel help <command>`
-
-Prints more specific help for one command.
-
-Example: `bibliopixel help demo`
-
----
+* [Help](Help-Command): `bibliopixel help` gives detailed instructions for each command.
 
 Command line flags for `bibliopixel`
 ---
@@ -180,4 +81,3 @@ Flags for the `all_pixel` and `devices` commands.
                           USB Vendor ID : Product ID of device. Defaults
                           to VID:PID for AllPixel
     --baud BAUD           Serial baud rate.
-
