@@ -34,13 +34,13 @@ Details
 
 A project is a JSON object with five named sections.
 
-  * driver: identifies the hardware driving the LED and its characteristics.
-  * led: represents the geometric layout of the LEDs in one or more drivers.
-  * animation: a program that changes the LEDs over time.
-  * run: time settings for the animation.
-  * path: a list of directories to add to the PYTHONPATH
+  * `driver`: identifies the hardware driving the LED and its characteristics.
+  * `led`: represents the geometric layout of the LEDs in one or more drivers.
+  * `animation`: a program that changes the LEDs over time.
+  * `run`: time settings for the animation.
+  * `path`: a list of directories to add to the PYTHONPATH
 
-The first four sections are JSON objects.
+`driver`, `led`, `animation`, and `run` are JSON objects. `path` is either a list of strings, or a single string containing a list of paths separated by colons.
 
 The `driver`, `led` and `animation` sections describe how to create the
 BiblioPixel `Driver`, `LED` or `Animation` object for your project.
@@ -55,9 +55,8 @@ The `run` section's entries are used to call the `run()` method on the
 `Animation`.
 
 The `path` section is either a list of directories to be added to `sys.path`,
-or it's a single string, which is a list of directories joined by `:` which are
-to be added to `sys.path`.
-
+or it's a single string, which is a list of directories joined by `:`.  
+These directories are added to `sys.path` before your project runs.
 
 So the example above corresponds to the following code:
 
