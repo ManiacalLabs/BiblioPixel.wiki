@@ -12,22 +12,21 @@ computer.
 Basic usage of `bibliopixel`.
 ----
 
-The program is installed automatically when the BiblioPixel system is installed
+The `bibliopixel` program is installed automatically when the BiblioPixel system is installed
 and can be executed from the command line by typing `bibliopixel <command>`
 and hitting return.
 
 The possible commands at this writing are `all_pixel`, `devices`, `demo`,
 `help`, and `run` and they fit into four categories:
 
-* Project: `run` runs BiblioPixel projects.
+* Project: `bibliopixel run` runs BiblioPixel projects.
 
-* Demo: `demo` runs premade demos in your browser.
+* Demo: `bibliopixel demo` runs premade demos in your browser.
 
-* Hardware: `all_pixel` and `devices` discover and list devices.
+* Hardware: `bibliopixel all_pixel` and `bibliopixel devices` discover and list devices.
 
-* Help: `help` gives detailed instructions for each command.
+* Help: `bibliopixel help` gives detailed instructions for each command.
 
----
 
 Project commands
 ----
@@ -113,5 +112,24 @@ Prints general help for the `bibliopixel` program.
 Prints more specific help for one command.
 
 Example: `bibliopixel help demo`
+
+---
+
+---
+
+Flags for `bibliopixel`
+---
+
+Flags for all commands:
+
+  -h, --help            show this help message and exit
+  --loglevel {debug,info,warning,error,critical}
+                        Set what level of events to log. Higher log
+                        levels log fewer events.
+  --path PATH           A list of directories, separated by colons,
+                        which are added to the end of `sys.path`
+
+
+
 
 ---
