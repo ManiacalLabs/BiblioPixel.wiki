@@ -7,7 +7,7 @@
 ##### [[How BiblioPixel works]]
 * [[Using BiblioPixel]]
 * BiblioPixel [[Projects]]
-* [The `bibliopixel` program.](Bibliopixel Program)
+* [The `bibliopixel` program.](Bibliopixel-Program)
 
 ###### [[Drivers]]
 * [[APA102]]
