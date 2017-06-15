@@ -1,4 +1,4 @@
-A BiblioPixel path identifies a Python library used in a BiblioPixel project and comes in one of two types.
+A BiblioPixel path identifies a Python library used in a BiblioPixel project, and comes in one of two types:
 
 A _file path_ is a path to a file directory that contains the library.  This works just like `PYTHONPATH`.
 
