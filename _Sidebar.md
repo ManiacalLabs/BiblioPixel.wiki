@@ -9,7 +9,7 @@
 * BiblioPixel [[Projects]]
 * [The `bibliopixel` program.](bibliopixel-Program)
 * [[Project Commands]]
-* [[Demo Commands]]
+* [[Demo Command]]
 * [[Hardware Commands]]
 * [[Help Command]]
 * [[BiblioPixel Paths]]
