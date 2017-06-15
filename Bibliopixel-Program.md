@@ -35,6 +35,7 @@ For more information about projects, see [here](Projects.md).
 
 There are two Project commands: `run` and `clear_cache`.
 
+----
 
 `bibliopixel run <project file>`
 
@@ -60,6 +61,8 @@ Demo command
 The BiblioPixel system comes with many demos.  All of these use the SimPixel
 WebGL driver, which means that you can execute them on any computer, even if
 you don't have any lighting hardware.
+
+----
 
 
 `bibliopixel demo`
@@ -88,6 +91,8 @@ Hardware commands
 
 BiblioPixel's hardware commands allow you to discover and list Maniacal Lab's
 AllPixel hardware interfaces, or generic serial port interfaces.
+
+---
 
 `bibliopixel all_pixel`
 
@@ -121,8 +126,6 @@ Example: `bibliopixel help demo`
 
 ---
 
----
-
 Command line flags for `bibliopixel`
 ---
 
@@ -153,10 +156,13 @@ Flags for `run` and `demo` commands.
                           Default animation type if no animation is
                           specified
 
+---
+
 Flags for the `run` command only.
 
     -j, --json            Enter JSON directly as a command line argument.
 
+---
 
 Flags for the `demo` command only.
 
@@ -166,11 +172,12 @@ Flags for the `demo` command only.
                           demos.
     --simpixel SIMPIXEL   URL for SimPixel program.
 
+---
+
 Flags for the `all_pixel` and `devices` commands.
 
     --hardware-id HARDWARE_ID
                           USB Vendor ID : Product ID of device. Defaults
                           to VID:PID for AllPixel
     --baud BAUD           Serial baud rate.
-
 
