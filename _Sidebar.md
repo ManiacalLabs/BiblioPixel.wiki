@@ -8,6 +8,10 @@
 * [[Using BiblioPixel]]
 * BiblioPixel [[Projects]]
 * [The `bibliopixel` program.](bibliopixel-Program)
+* [[Project Commands]]
+* [[Demo Commands]]
+* [[Hardware Commands]]
+* [[Help Command]]
 * [[BiblioPixel Paths]]
 
 ###### [[Drivers]]
