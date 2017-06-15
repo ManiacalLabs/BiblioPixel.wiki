@@ -27,6 +27,9 @@ The possible commands at this writing are `all_pixel`, `devices`, `demo`,
 
 * [Help](Help-Command): `bibliopixel help` gives detailed instructions for each command.
 
+You can load Python libraries dynamically from disk or public git repositories - see [[BiblioPixel Paths]] for more information.
+
+
 Command line flags for `bibliopixel`
 ---
 
