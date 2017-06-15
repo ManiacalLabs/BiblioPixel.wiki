@@ -19,30 +19,31 @@ and hitting return.
 The possible commands at this writing are `all_pixel`, `devices`, `demo`,
 `help`, and `run` and they fit into four categories:
 
-* Hardware: `all_pixel` and `devices` discover and list devices.
+* Project: `run` runs BiblioPixel projects.
 
 * Demo: `demo` runs premade demos in your browser.
 
+* Hardware: `all_pixel` and `devices` discover and list devices.
+
 * Help: `help` gives detailed instructions for each command.
-
-* Project: `run` runs BiblioPixel projects.
-
-
-Hardware commands
-----
-
-BiblioPixel's hardware commands allow you to discover and list Maniacal Lab's
-AllPixel hardware interfaces, or generic serial port interfaces.
-
-`bibliopixel all_pixel`
-
-TBD
 
 ---
 
-`bibliopixel devices`
+Project commands
+----
 
-TBD
+For more information about projects, see [here](Projects.md).
+
+At this time there is only one Project command: `run`.
+
+
+`bibliopixel run <project file>`
+
+Runs a project found in a file.  You can use
+
+* Paths relative to your current directory (e.g. `bibliopixel run flashy.json`)
+* Absolute paths (e.g. `bibliopixel run /home/stuff/black.json`)
+* User-relative paths (e.g. `bibliopixel run ~/my-lites.json`)
 
 ---
 
@@ -74,6 +75,26 @@ Example: `bibliopixel demo bloom`
 
 ---
 
+
+Hardware commands
+----
+
+BiblioPixel's hardware commands allow you to discover and list Maniacal Lab's
+AllPixel hardware interfaces, or generic serial port interfaces.
+
+`bibliopixel all_pixel`
+
+TBD
+
+---
+
+`bibliopixel devices`
+
+TBD
+
+---
+
+
 Help command
 ----
 
@@ -94,18 +115,3 @@ Example: `bibliopixel help demo`
 ---
 
 
-Project command
-----
-
-For more information about projects, see [here](Projects.md).
-
-At this time there is only one Project command: `run`.
-
-
-`bibliopixel run <project file>`
-
-Runs a project found in a file.  You can use
-
-* Paths relative to your current directory (e.g. `bibliopixel run flashy.json`)
-* Absolute paths (e.g. `bibliopixel run /home/stuff/black.json`)
-* User-relative paths (e.g. `bibliopixel run ~/my-lites.json`)
