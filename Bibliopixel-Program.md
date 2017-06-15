@@ -41,9 +41,11 @@ At this time there is only one Project command: `run`.
 
 Runs a project found in a file.  You can use
 
-* Paths relative to your current directory (e.g. `bibliopixel run flashy.json`)
+* Files in to your current directory (e.g. `bibliopixel run flashy.json`)
+* Files relative to your current directory (e.g. `bibliopixel run ../tricks/magic.json`)
 * Absolute paths (e.g. `bibliopixel run /home/stuff/black.json`)
 * User-relative paths (e.g. `bibliopixel run ~/my-lites.json`)
+* Web paths (e.g. `bibliopixel run https://github.com/ManiacalLabs/BiblioPixel/blob/dev/test/project.json`)
 
 ---
 
@@ -113,5 +115,3 @@ Prints more specific help for one command.
 Example: `bibliopixel help demo`
 
 ---
-
-
