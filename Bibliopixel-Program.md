@@ -33,7 +33,7 @@ Project commands
 
 For more information about projects, see [here](Projects.md).
 
-At this time there is only one Project command: `run`.
+There are two Project commands: `run` and `clear_cache`.
 
 
 `bibliopixel run <project file>`
@@ -45,6 +45,12 @@ Runs a project found in a file.  You can use
 * Absolute paths (e.g. `bibliopixel run /home/stuff/black.json`)
 * User-relative paths (e.g. `bibliopixel run ~/my-lites.json`)
 * Web paths (e.g. `bibliopixel run https://github.com/ManiacalLabs/BiblioPixel/blob/dev/test/project.json`)
+
+---
+
+`bibliopixel clear_cache`
+
+Clears the gitty cache of Python projects downloaded from public git repositories.  See [[BiblioPixel Paths]] for more information on gitty.
 
 ---
 
@@ -117,19 +123,54 @@ Example: `bibliopixel help demo`
 
 ---
 
-Flags for `bibliopixel`
+Command line flags for `bibliopixel`
 ---
 
 Flags for all commands:
 
-  -h, --help            show this help message and exit
-  --loglevel {debug,info,warning,error,critical}
-                        Set what level of events to log. Higher log
-                        levels log fewer events.
-  --path PATH           A list of directories, separated by colons,
-                        which are added to the end of `sys.path`
-
-
-
+    -h, --help            show this help message and exit
+    --loglevel {debug,info,warning,error,critical}
+                          Set what level of events to log. Higher log
+                          levels print less.
+    --path PATH           A list of directories, separated by colons,
+                          'which are added to the end of `sys.path`. You
+                          can also use gitty-style paths which start with
+                          `//git/` to dynamically load a library from a
+                          public git repository. See
+                          https://github.com/ManiacalLabs/BiblioPixel/wiki
+                          /BiblioPixel-Paths for more information.
 
 ---
+
+Flags for `run` and `demo` commands.
+
+    -d DRIVER, --driver DRIVER
+                          Default driver type if no driver is specified
+    -l LED, --led LED     Default LED class if no LED is specified
+    -t LEDTYPE, --ledtype LEDTYPE
+                          Default LED type if no LED type is specified
+    -a ANIMATION, --animation ANIMATION
+                          Default animation type if no animation is
+                          specified
+
+Flags for the `run` command only.
+
+    -j, --json            Enter JSON directly as a command line argument.
+
+
+Flags for the `demo` command only.
+
+    --width WIDTH         X dimension of display
+    --height HEIGHT       Y dimension of display
+    --depth DEPTH         Z dimension of display. Only used for Cube
+                          demos.
+    --simpixel SIMPIXEL   URL for SimPixel program.
+
+Flags for the `all_pixel` and `devices` commands.
+
+    --hardware-id HARDWARE_ID
+                          USB Vendor ID : Product ID of device. Defaults
+                          to VID:PID for AllPixel
+    --baud BAUD           Serial baud rate.
+
+
