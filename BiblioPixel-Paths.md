@@ -1,6 +1,6 @@
 A BiblioPixel path identifies a Python library used in a BiblioPixel project, and comes in one of two types:
 
-* A _file path_ is a path to a file directory that contains the library.  This works just like `PYTHONPATH`.
+* A _file path_ is a path to a file directory that contains the library.  This works just like [`PYTHONPATH`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONPATH).
 
 * A _gitty path_ is the address of a library that is located on a public Git repository.  This feature uses the [gitty](https://github.com/timedata-org/gitty) library to dynamically load Python libraries from public repositories.
 
