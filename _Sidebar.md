@@ -8,6 +8,7 @@
 * [[Using BiblioPixel]]
 * BiblioPixel [[Projects]]
 * [The `bibliopixel` program.](Bibliopixel-Program)
+* [[BiblioPixel Paths]]
 
 ###### [[Drivers]]
 * [[APA102]]
