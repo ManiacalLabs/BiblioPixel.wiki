@@ -14,6 +14,18 @@
 * [[Help Command]]
 * [[BiblioPixel Paths]]
 
+###### LED Display Classes
+* [[LEDBase]]
+* [[Matrix]]
+* [[Strip]]
+* [[Circle]]
+* [[POV]]
+* [[Multiple Driver Support]]
+* [[Threaded Updates]]
+
+###### [[Animations]]
+* [[Writing an Animation]]
+
 ###### [[Drivers]]
 * [[APA102]]
 * [[DriverBase]]
@@ -31,22 +43,11 @@
 * [[PiWS281X]]
 
 
-###### LED Display Classes
-* [[LEDBase]]
-* [[Matrix]]
-* [[Strip]]
-* [[Circle]]
-* [[POV]]
-* [[Multiple Driver Support]]
-* [[Threaded Updates]]
-
 ###### Colors
 * [[Colors Module]]
 * [[HSV Colors]]
 * [[Gamma Correction]]
 
-###### [[Animations]]
-* [[Writing an Animation]]
 
 ###### [[Image Module]]
 
