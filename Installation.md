@@ -1,9 +1,9 @@
-**AllPixel Users:** For an AllPixel specific quick start guide with examples, check out the [AllPixel Wiki](https://github.com/ManiacalLabs/AllPixel/wiki/Library-Install-and-Strip-Example)
+For an AllPixel specific quick start guide with examples, check out the [AllPixel Wiki](https://github.com/ManiacalLabs/AllPixel/wiki/Library-Install-and-Strip-Example)
 
 
 ## Requirements
 
-BiblioPixel v3 requires at least Python 3.4.  Python 2 is deprecated and we urge you to move away from it - if your application requires Python 2, then there's an unsupported legacy [BiblioPixel 2](FIX ME!) that works with Python 2.7.
+BiblioPixel v3 requires at least Python 3.4.  Python 2 is deprecated and we urge you to move away from it - if your application requires Python 2, then there's an unsupported legacy [BiblioPixel 2](https://github.com/ManiacalLabs/BiblioPixel2) that works with Python 2.7.
 
 It is recommended (but not necessary) to use [`virtualenv`](http://docs.python-guide.org/en/latest/dev/virtualenvs/) to isolate your installation of BiblioPixel.  If you do not use `virtualenv` and are running on either Linux or MacOS, then in the instructions below, you need to use `sudo pip` instead of `pip`.
 
