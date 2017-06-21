@@ -15,3 +15,5 @@ The easiest way to acquire BiblioPixel is using [pip](http://pip.readthedocs.org
     pip install BiblioPixel
 
 This will automatically install the entire package and make it available to import from anywhere in python 3. Required dependencies will also be installed automatically with the exception of a few optional packages specific to sub-modules that you may never need. If you try to run part of BiblioPixel that requires another dependency, it will print instructions for obtaining that package to the console. 
+
+You may now either use the code directly or use the [[bibliopixel CLI]].
