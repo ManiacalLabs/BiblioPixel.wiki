@@ -7,7 +7,7 @@
 ##### [[How BiblioPixel works]]
 * [[Using BiblioPixel]]
 * BiblioPixel [[Projects]]
-* [The `bibliopixel` program.](bibliopixel-Program)
+* [The `bibliopixel` program.](bibliopixel-CLI)
 * [[Project Commands]]
 * [[Demo Command]]
 * [[Hardware Commands]]
