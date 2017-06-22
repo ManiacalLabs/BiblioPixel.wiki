@@ -15,7 +15,7 @@ Example of a project file.
         },
 
         "led": {
-            "typename": "bibliopixel.led.strip.LEDStrip"
+            "typename": "bibliopixel.led.strip.Strip"
         },
 
         "animation": {
