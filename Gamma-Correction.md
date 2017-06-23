@@ -8,6 +8,8 @@ The curve table **_must_** provide a list of exactly 256 integer values. For exa
 
 ```python
 WS2801 = [int(pow(float(i) / 255.0, 2.5) * 255.0) for i in range(256)]
+# or, easier with bibliopixel.gamma.Gamma()
+WS2801 = Gamma(gamma=2.5)
 ```
 
 To use these gamma corrections with a driver that supports them, simple load the correction table into the driver as follows:
@@ -20,6 +22,6 @@ driver = Serial(type = LEDTYPE.WS2801, num = 12, gamma = bibliopixel.gamma.WS280
 driver = Serial(type = LEDTYPE.WS2801, num = 12, gamma = [int(pow(float(i) / 255.0, 2.5) * 255.0) for i in range(256)])
 ```
 
-Valid values currently in bibliopixel.gamma are: LPD8806, WS2801, SM16716, LPD6803, WS2812B, WS2812, NEOPIXEL.
+Currently provided values in bibliopixel.gamma are: APA102, LPD8806, WS2801, SM16716, LPD6803, WS2812B, WS2812, NEOPIXEL, DEFAULT (no correction).
 
 The [[LPD8806]] and [[WS2801]] classes automatically apply the correct gamma correction.
