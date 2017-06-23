@@ -1,13 +1,13 @@
-# class _bibliopixel.Base_
+# class _bibliopixel.layout.Layout_
 
-LEDBase provides the framework on which the [[Strip]] and [[Matrix]] classes build. It cannot be used directly by itself. This is here to document the methods it provides for the classes built upon it and for anyone wanting to build upon it directly. LEDBase actually lives at bibliopixel.led.LEDBase but can be accessed at bibiliopixel.LEDBase for convenience.
+`Layout` provides the framework on which the [[Strip]] and [[Matrix]] classes build. It cannot be used directly by itself. This is here to document the methods it provides for the classes built upon it and for anyone wanting to build upon it directly.
 
 #### \_\_init\_\_
-(driver, threadedUpdate, masterBrightness)
+(drivers, threadedUpdate, brightness)
 
-- **driver** - A driver class or list of driver classes that inherit from bibliopixel.drivers.[[DriverBase]]. See the [[Drivers]] page for more info.
+- **drivers** - A driver class or list of driver classes that inherit from bibliopixel.drivers.driver_base.[[DriverBase]]. See the [[Drivers]] page for more info.
 - **threadedUpdate** - Display updates will run in background thread if True
-- **masterBrightness** - Default master brightness value, 0-255
+- **brightness** - Default master brightness value, 0-255
 
 #### \_get_base
 (pixel)
@@ -42,7 +42,7 @@ Pushes the current pixel buffer to the loaded driver. Callable from [[Strip]] an
 *Use Caution!* - setBuffer is provided for speed but bypasses rotation, brightness, and color channel (depending on the driver) control. It will raise ValueError if the buffer length is not the required size.
 
 
-#### setMasterBrightness
+#### set_brightness
 (bright)
 
 - **bright** - An 8-bit (0-255) integer value to scale the brightness by.
@@ -104,6 +104,6 @@ Callable from [[Strip]] and [[Matrix]]. The last valid pixel index accepted by m
 Callable from [[Strip]] and [[Matrix]]. The current display buffer, in the format [R0, G0, B0, R1, G1, B1, ...]. \*Use caution. It is not recommended to modify this directly. Use [setBuffer](#setbufferbuf) instead.
 
 
-#### masterBrightness
+#### _set_brightness
 
 Callable from [[Strip]] and [[Matrix]]. The currently set 8-bit master brightness value. If [setMasterBrightness](#setmasterbrightnessbright) returned True and the driver took over brightness control, this will always be 255.
