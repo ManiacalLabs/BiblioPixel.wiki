@@ -1,6 +1,6 @@
 # class _bibliopixel.drivers.dummy_driver.Dummy_
 
-Dummy is provided mainly for testing. It allows the rest of the library and animations to run without actually having to connect a display. There is, however, no visual feedback. If testing without physical hardware is needed, try [[Visualizer]].
+Dummy is provided mainly for testing. It allows the rest of the library and animations to run without actually having to connect a display. There is, however, no visual feedback. If testing without physical hardware is needed, try [[SimPixel]].
 
 #### \_\_init\_\_
 (num, delay = 0)
