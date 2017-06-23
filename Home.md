@@ -1,5 +1,6 @@
-## Notice - Not valid for BiblioPixel 2
-*The following documentation is currently in flux and being updated for the next version of BiblioPixel. For the BiblioPixel v2.x documentation, please see the [BiblioPixel v2.x Wiki](https://github.com/ManiacalLabs/BiblioPixel2/wiki)*
+#### Still using BiblioPixel 2?
+First of all... why? BiblioPixel 3 is better than ever!
+But if you must, you'll find the documentation over at the [BiblioPixel v2.x Wiki](https://github.com/ManiacalLabs/BiblioPixel2/wiki)
 
 ### Overview
 
