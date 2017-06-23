@@ -14,8 +14,8 @@
 * [[Help Command]]
 * [[BiblioPixel Paths]]
 
-###### LED Display Classes
-* [[LEDBase]]
+###### Layouts
+* [[Base Layout|Layout]]
 * [[Matrix]]
 * [[Strip]]
 * [[Circle]]
