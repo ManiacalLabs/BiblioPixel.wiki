@@ -2,7 +2,7 @@
 
 For [[Strip]] setup, skip to [Channel Order](#channel-order).
 
-When using the [[Matrix]] class, it currently assumes that the matrix is built from a single, continuous strip of LEDs arranged in a matrix. _Future versions will directly support true matrix displays with native (X,Y) coordinates._
+When using the [[Matrix]] class, the pixel data is internally stored as a 1-dimensional list and it needs to know how to map from 2 dimensions to 1.
 
 By default, it is assumed that a serpentine pattern is used and coordinate (0,0)  is the top left corner of the matrix and that the data input of the LED strip starts from there, moving to the right across the top row, and then moving back towards the left on the second row, continuing to alternate from there. The indices of each pixel on the strip would then map to the (x,y) coordinates of the matrix, as shown below.
 
@@ -66,10 +66,11 @@ If rotation or flip parameters are supplied, those transforms will also be appli
 To ease this process a bit, we've added the MultiMapBuilder class and mapGen function. mapGen() will automatically generate a coordinate map based on the given width, height, and orientation. MultiMapBuilder takes these coordinate maps and merges them together into a single coordinate map, automatically increasing the index values.
 
 ```python
-from bibliopixel.led import *
+from bibliopixel.layout.multimap import MultiMapBuilder
+from bibliopixel.layout.geometry.matrix import gen_matrix
 build = MultiMapBuilder()
-build.addRow(mapGen(4,4), mapGen(4,4))
-build.addRow(mapGen(8,4))
+build.addRow(gen_matrix(4,4), gen_matrix(4,4))
+build.addRow(gen_matrix(8,4))
 
 led = Matrix(driver, width = 8, height = 8, coordMap = build.map)
 ```
@@ -97,11 +98,12 @@ The [[Matrix]] class also accepts rotation and flip parameters which allow reori
 The following enumeration is provided for setting the rotation of a matrix:
 
 ```python
-class MatrixRotation:
-    ROTATE_0 = 0   #no rotation
-    ROTATE_90 = 1  #rotate 90 degrees
-    ROTATE_180 = 2 #rotate 180 degrees
-    ROTATE_270 = 3 #rotate 270 degrees
+# bibliopixel.layout.Rotation
+class Rotation:
+    ROTATE_0 = 0  # no rotation
+    ROTATE_90 = 3  # rotate 90 degrees
+    ROTATE_180 = 2  # rotate 180 degrees
+    ROTATE_270 = 1  # rotate 270 degrees
 ```
 
 To complete any needed orientation transforms there is also the _vert_flip_ parameter which will mirror the display along the x-axis if set to True. There is no horizontal flip parameter provided as this can be achieved by setting rotation to 180&deg; and vertical flip to True.
@@ -109,9 +111,10 @@ To complete any needed orientation transforms there is also the _vert_flip_ para
 To help through figuring out any needed rotation or flip, the MatrixOrientationTest animation is provided in the [[animation|Animations]] module.
 
 ```python
-from bibliopixel.led import *
+from bibliopixel.layout import *
 from bibliopixel.animation import MatrixCalibrationTest
 from bibliopixel.drivers.LPD8806 import *
+from bibliopixel.layout import Rotation
 
 #create driver for a 12x12 grid, use the size of your display
 driver = LPD8806(12*12)
@@ -132,7 +135,7 @@ But if, for example, you saw this:
 The display needs to be rotated 90&deg; clockwise, so the [[Matrix]] instance needs to be configured like this:
 
 ```python
-led = Matrix(driver, rotation = MatrixRotation.ROTATE_90)
+led = Matrix(driver, rotation = Rotation.ROTATE_90)
 ```
 
 But if, instead, what you see looks like this:
@@ -142,7 +145,7 @@ But if, instead, what you see looks like this:
 The display needs to be rotated 180&deg; _and_ flipped on the vertical:
 
 ```python
-led = Matrix(driver, rotation = MatrixRotation.ROTATE_180, vert_flip = True)
+led = Matrix(driver, rotation = Rotation.ROTATE_180, vert_flip = True)
 ```
 
 
@@ -150,27 +153,27 @@ To aid in the process, match what your display looks like running MatrixCalibrat
 
 <table>
  <tr>
-  <td>[[img/0_noflip.gif]]<br/>rotation = MatrixRotation.ROTATE_0</td>
-  <td>[[img/270_noflip.gif]]<br/>rotation = MatrixRotation.ROTATE_90</td>
+  <td>[[img/0_noflip.gif]]<br/>rotation = Rotation.ROTATE_0</td>
+  <td>[[img/270_noflip.gif]]<br/>rotation = Rotation.ROTATE_90</td>
  <tr>
  </tr>
-  <td>[[img/180_noflip.gif]]<br/>rotation = MatrixRotation.ROTATE_180</td>
-  <td>[[img/90_noflip.gif]]<br/>rotation = MatrixRotation.ROTATE_270</td>
+  <td>[[img/180_noflip.gif]]<br/>rotation = Rotation.ROTATE_180</td>
+  <td>[[img/90_noflip.gif]]<br/>rotation = Rotation.ROTATE_270</td>
  </tr>
  <tr>
-  <td>[[img/0_flip.gif]]<br/>rotation = MatrixRotation.ROTATE_0, vert_flip = True</td>
-  <td>[[img/270_flip.gif]]<br/>rotation = MatrixRotation.ROTATE_90, vert_flip = True</td>
+  <td>[[img/0_flip.gif]]<br/>rotation = Rotation.ROTATE_0, vert_flip = True</td>
+  <td>[[img/270_flip.gif]]<br/>rotation = Rotation.ROTATE_90, vert_flip = True</td>
  <tr>
  </tr>
-  <td>[[img/180_flip.gif]]<br/>rotation = MatrixRotation.ROTATE_180, vert_flip = True</td>
-  <td>[[img/90_flip.gif]]<br/>rotation = MatrixRotation.ROTATE_270, vert_flip = True</td>
+  <td>[[img/180_flip.gif]]<br/>rotation = Rotation.ROTATE_180, vert_flip = True</td>
+  <td>[[img/90_flip.gif]]<br/>rotation = Rotation.ROTATE_270, vert_flip = True</td>
  </tr>
 </table>
 
 Note: To achieve a horizontal flip, rotate 180&deg; _and_ flip vertically.
 
 ```python
-rotation = MatrixRotation.ROTATE_180, vert_flip = True
+rotation = Rotation.ROTATE_180, vert_flip = True
 ```
 
 
