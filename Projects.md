@@ -14,7 +14,7 @@ Example of a project file.
             "num": 12
         },
 
-        "led": {
+        "layout": {
             "typename": "bibliopixel.led.strip.Strip"
         },
 
