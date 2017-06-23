@@ -29,7 +29,6 @@
 ###### [[Drivers]]
 * [[DriverBase]]
 * [[Dummy]]
-* [[ImageSequence]]
 * [[Hue]]
 * [[Network]]
     * [[NetworkReceiver]]
