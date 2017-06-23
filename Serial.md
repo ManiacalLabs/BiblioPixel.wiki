@@ -1,4 +1,4 @@
-# class _bibliopixel.drivers.serial_driver.Serial_
+# class _bibliopixel.drivers.serial.Serial_
 
 Serial allows for the control of the [AllPixel](http://maniacallabs.com/AllPixel) or any other serial device that implements the same [protocol](#protocol).
 
@@ -15,12 +15,12 @@ Serial allows for the control of the [AllPixel](http://maniacallabs.com/AllPixel
 - **deviceID** - User-set unique ID of the device to connect to. See [[Device ID]] for more details.
 - **hardwareID** - USB Vendor ID and Product ID of the device, in "VID:PID" form. This is used to auto-detect a connected device based on it's Vendor and Product information. This defaults to the VID/PID pair of the [AllPixel](http://maniacallabs.com/AllPixel) but this parameter is provided to override the value if using another device.
 
-#### setMasterBrightness
+#### set_brightness
 (brightness)
 
 - **brightness** - 8-bit (0-255) brightness value.
 
-When using Serial, calling setMasterBrightness will attempt to pass along the brightness request to the hardware, if supported. If it is supported in the receiving hardware it will return True, otherwise False.
+When using Serial, calling set_brightness will attempt to pass along the brightness request to the hardware, if supported. If it is supported in the receiving hardware it will return True, otherwise False.
 
 
 ## LED Types
