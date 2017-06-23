@@ -15,6 +15,7 @@ Unlike the SPI drivers in BiblioPixel 2, there is a single SPI driver for all LE
 - **interface** - SPI interface handler to use. See [SPI Interfaces](#spi-interfaces) below for more details.
 - **spi_speed** - The SPI speed, in MHz, to use when communicating with the strip. WS2801 requires 1Mhz and WS2812X requires 3.2MHz, do not change for these types.
 - **c_order** - Optional: Channel order used by the attached display. Can be any of the six options in the ChannelOrder class. See [[Channel Order|Display-Setup#channel-order]] for more details.
+- **gamma** - Optional: Set [[Gamma Correction]] for the output. The correct default gamma will automatically be chosen for each LED type if this value is not passed. Only use to override.
 
 
 ### SPI Interfaces
