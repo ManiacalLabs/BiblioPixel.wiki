@@ -1,4 +1,4 @@
-# class _bibliopixel.drivers.LPD8806.LPD8806_
+# class _bibliopixel.drivers.hue.Hue_
 
 Hue is for controlling devices in the [Philips Hue](http://www2.meethue.com/en-us/) product line. It requires the [phue](https://github.com/studioimaginaire/phue) python package which can be installed by running "pip install phue". The utility of this driver is fairly limited compared to most as the Hue lights were not designed to be updated quickly. High frame-rate animations are just about impossible, but Hue is still useful for those that want to directly program their lights.
 
