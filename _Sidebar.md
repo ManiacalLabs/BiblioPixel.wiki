@@ -27,19 +27,16 @@
 * [[Writing an Animation]]
 
 ###### [[Drivers]]
-* [[APA102]]
 * [[DriverBase]]
 * [[Dummy]]
 * [[ImageSequence]]
 * [[Hue]]
-* [[LPD8806]]
 * [[Network]]
     * [[NetworkReceiver]]
 * [[Serial]]
     * [[Device ID]]
-* [[DriverSPIBase]]
+* [[SPI]]
 * [[SimPixel]]
-* [[WS2801]]
 * [[PiWS281X]]
 
 
