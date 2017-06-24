@@ -46,4 +46,4 @@ class MatrixTest(BaseMatrixAnim):
 
 As you can see, the basics are no different other than [[self._led|Animations#_led]] is an [[Matrix]] instance instead of [[Strip]], so matrix functions like [[drawRect|Matrix#drawrectx-y-w-h-color]] are available for use.
 
-The [[update()|LEDBase#update]] method of [[Strip]] and [[Matrix]] _**must not**_ be called from inside the [[step()|Animations#stepamt--1]] method as it will automatically be called by [[run()|Animations#runamt--1-fpsnone-sleepnone-max_steps--0-untilcomplete--false-max_cycles--0]].
+The [[update()|Layout#update]] method of [[Layout]] _**must not**_ be called from inside the [[step()|Animations#stepamt--1]] method as it will automatically be called by [[run()|Animations#runamt--1-fpsnone-sleepnone-max_steps--0-untilcomplete--false-max_cycles--0]].
