@@ -7,8 +7,8 @@ To take advantage of this feature, each AllPixel needs to be assigned a DeviceID
 When using Strip, it's simple. If you have two lengths of LEDs, each with 100 pixels, and each hooked up to their own driver, the second strand would be addressed at an offset of 100, instead of starting back at 0. For example:
 
 ```python
-from bibliopixel.led import *
-from bibliopixel.drivers.serial_driver import *
+from bibliopixel.layout import *
+from bibliopixel.drivers.serial import *
 import bibliopixel.colors as colors
 
 driverA = Serial(LEDTYPE.LPD8806, 100, deviceID = 1)
