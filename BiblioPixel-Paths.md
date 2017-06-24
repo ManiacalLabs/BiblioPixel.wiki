@@ -20,4 +20,4 @@ where the `branch` and `commit-id` components are optional.
 SECURITY WARNING ABOUT GITTY PATHS
 ====
 
-When you use a gitty path, you are running Python code from some public Git repository on your machine.  If the person or organization who owns that Git repo is malicious, they could run any code they pleased on your computer.  Only use gitt paths to refer to sources _that you completely and 100% trust._
+When you use a gitty path, you are running Python code from some public Git repository on your machine.  If the person or organization who owns that Git repo is malicious, they could run any code they pleased on your computer.  Only use gitty paths to refer to sources _that you completely and 100% trust._
