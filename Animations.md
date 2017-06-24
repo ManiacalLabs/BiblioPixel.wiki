@@ -40,7 +40,7 @@ step() _MUST_ be overridden for an animation class otherwise it will throw an ex
 
 ```python
 def step(self, amt = 1):
-    self._led.fill((self._step, 0, 0))
+    self.layout.fill((self._step, 0, 0))
     self._step += amt
     if self._step > 255:
         self._step = 0
@@ -48,15 +48,8 @@ def step(self, amt = 1):
 
 The above step() implementation will fill the entire display with increasing brightness values of red, wrapping around to 0% once it reaches maximum brightness.
 
-### stopThread
-(wait = False)
-
-- **wait** - Blocks until thread completes if True
-
-Stops the animation immediately even if it is in the middle waiting to start the next step. Call this from the main thread when the animation has been run with *threaded = True*.
-
 #### run
-(amt = 1, fps=None, sleep=None, max_steps = 0, untilComplete = False, max_cycles = 0, threaded = False, joinThread = False, callback = None)
+(amt = 1, fps=None, sleep=None, max_steps = 0, untilComplete = False, max_cycles = 0, threaded = False, joinThread = False)
 
 - **amt** - Amount to increment [\_step](#_step) after each frame is generated. Can be used to run the animation faster without changing the framerate by skipping frames.
 - **fps** - Target frames per second to run the animation at. Guaranteed to not run faster but may not run as fast as set if the frame generation and display update takes too long. Ignored if sleep is set.
@@ -66,27 +59,25 @@ Stops the animation immediately even if it is in the middle waiting to start the
 - **max_cycles** - Only used with untilComplete. If set above 0, the animation will run until [animComplete](#animcomplete) flag has been set that many times.
 - **threaded** - Setting to True will run the animation on a separate thread and return immediately, unless joinThread is set. The script or application must not close while the animation is threaded. **NOTE:** You *cannot* run multiple animations at the same time! They *will not* superimpose on themselves. Instead it will cause a failure when trying to update the display. This is intended for doing other, *non-animation* things while the animation is running.
 - **joinThread** - If *threaded* is True, setting this to True will run the animation on another thread but run() will *not* return until the animation has completed or is stopped.
-- **callback** - Function to call when the animation completes. untilCompelte or max_cycles must be set.
-
 
 ### Properties
 ***
 
-#### \_led
+#### \layout
 
-Instance of [[Matrix]] or [[Strip]] that was passed into the animation.
+Instance of [[Layout]] that was passed into the animation.
 
 #### \_step
 
 The current frame step which can be used for keeping track of the animation state and is incremented in [step()](#step)
 
-#### _internalDelay
+#### internal_delay
 
 This can be set to a number of milliseconds by the animation itself to override any fps or sleep settings. Mainly it is to be used for animations that require variable timing between each frame.
 
-#### animComplete
+#### completed
 
-Set to True to flag the animation sequence as complete and use with the untilComplete option when running the animation.
+Set to True to flag the animation sequence as complete and use with the `completed` option when running the animation.
 
 
 ## Class _BaseStripAnim_
@@ -94,9 +85,9 @@ Set to True to flag the animation sequence as complete and use with the untilCom
 BaseStripAnim is the basis for any animation that runs with an instance of [[Strip]] and provides all the same methods and properties as [BaseAnimation](#class-baseanimation) plus those below.
 
 #### \_\_init\_\_
-(led, start=0, end=-1)
+(layout, start=0, end=-1)
 
-- **led** - An instance of [[Strip]]
+- **layout** - An instance of [[Strip]]
 - **start** - Pixel index to start the animation at, defaults to 0
 - **end** -  Pixel index to end the animation at. It left at -1, it will default to the last pixel on the strip.
 
@@ -124,9 +115,9 @@ The calculated size of the total animation space, (_end - _start)
 BaseStripAnimation is the basis for any animation that runs with an instance of [[Strip]] and provides all the same methods and properties as [BaseAnimation](#class-baseanimation) plus those below.
 
 #### \_\_init\_\_
-(led, width=0, height=0, startX=0, startY=0)
+(layout, width=0, height=0, startX=0, startY=0)
 
-- **led** - An instance of [[Matrix]]
+- **layout** - An instance of [[Matrix]]
 - **width** - Width of the pixel matrix. If 0, width will be retrieved from the led instance.
 - **height** - Height of the pixel matrix. If 0, height will be retrieved from the led instance.
 - **startX** - X coordinate to start the animation at.
@@ -160,9 +151,9 @@ Y coordinate to start the animation at. This does not have to be used by an anim
 BaseGameAnim is the basis for interactive animations and inherits from [BaseMatrixAnim](#class-basematrixanim), providing all the same methods and properties. However, it also provides automatic handling for inputs and speed timing. It is highly recommended that game animations be designed to run at a specific frame-rate as the timing is based off of frames, not actual clock time. Max speed will depending on the performance of your display but 30fps has been found to work well in most cases.
 
 #### \_\_init\_\_
-(led, inputDev)
+(layout, inputDev)
 
-- **led** - An instance of [[Matrix]]
+- **layout** - An instance of [[Matrix]]
 - **inputDev** - An input device class object that inherits from [[BaseGamePad|GamePad#class-basegamepad]]. This is required to get control input for the animation.
 
 #### checkSpeed
@@ -196,9 +187,9 @@ This **MUST** be called inside of the animation [step()](#step) method. It is ke
 BaseCircleAnim is the basis for any animation that runs with an instance of [[Circle]] and provides all the same methods and properties as [BaseAnimation](#class-baseanimation) plus those below.
 
 #### \_\_init\_\_
-(led)
+(layout)
 
-- **led** - An instance of [[Circle]]
+- **layout** - An instance of [[Circle]]
 
 Note: The start and end parameters must be respected by the inheriting animation for them to do anything.
 
@@ -223,21 +214,21 @@ Index of the outer most ring on the circle.
 Array of degrees between each pixel for the given ring index.
 
 
-## Class _AnimationQueue_
+## Class _Sequence_
 
-AnimationQueue automatically handles stepping through queues of animations while being an animation itself, making it very easy to integrate into existing code. It provides all the same methods available on [[BaseAnimation]].
+`Sequence` automatically handles stepping through queues of animations while being an animation itself, making it very easy to integrate into existing code. It provides all the same methods available on [[BaseAnimation]].
 
 #### \_\_init\_\_
-(led, anims=None)
+(layout, animations=None)
 
-- **led** - An instance of [[Strip]], [[Matrix]], [[POV]], or [[Circle]]
-- **anims** - A list of animation class objects to run, can be of any type. If none are given they must be added with [addAnim](#addanim) before calling run().
+- **layout** - An instance of [[Layout]]
+- **animations** - A list of animation class objects to run, can be of any type. If none are given they must be added with [addAnim](#addanim) before calling run().
 
-#### addAnim
+#### add_animation
 (anim, amt = 1, fps=None, max_steps = 0, untilComplete = False, max_cycles = 0)
 
 - **anim** - Animation class object to add to internal queue
 - **amt** - Same as amt parameter on the [step()](#step) method.
-- **fps** - Framerate to run animation at. If left as None, the framerate given when calling AnimationQueue.run() will be used, allowing for a default framerate across all animations in the queue.
+- **fps** - Framerate to run animation at. If left as None, the framerate given when calling Sequence.run() will be used, allowing for a default framerate across all animations in the queue.
 
 All other parameters are the same as on the base animation [run()](#run) method but you *must* use either max_steps or untilComplete and max_cycles, otherwise the animation with run forever and later animations will never be run!
