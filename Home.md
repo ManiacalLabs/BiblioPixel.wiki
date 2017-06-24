@@ -4,6 +4,11 @@ But if you must, you'll find the documentation over at the [BiblioPixel v2.x Wik
 
 ### Overview
 
-BiblioPixel is a pure Python 3 library for programming light animations. It provides an easy to use, cross-platform, and completely output-agnostic framework that greatly eases designing and programming animations for a wide variety of displays.
+BiblioPixel is a pure Python 3 library for all your LED animations needs. Through its fully output agnostic design you can write your code once and use it on a huge variety of outputs, from LED strips to cubes and even a high performance LED simulator!
 
 BiblioPixel allows many different display geometries.  Many of the existing hardware models are LED strips, matrixes or circles, but there are no real limits on what the output device can be, due to the output [[driver|Drivers]] model.
+
+## What's New?
+
+Curious what's changing? Checkout the [[Change List]].
+
