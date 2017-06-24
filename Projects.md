@@ -35,15 +35,15 @@ Details
 A project is a JSON object with five named sections.
 
   * `driver`: identifies the hardware driving the LED and its characteristics.
-  * `led`: represents the geometric layout of the LEDs in one or more drivers.
+  * `layout`: represents the geometric layout of the LEDs in one or more drivers.
   * `animation`: a program that changes the LEDs over time.
   * `run`: time settings for the animation.
   * `path`: a list of directories to add to the PYTHONPATH
 
-`driver`, `led`, `animation`, and `run` are JSON objects. `path` is either a list of strings, or a single string containing a list of paths separated by colons.
+`driver`, `layout`, `animation`, and `run` are JSON objects. `path` is either a list of strings, or a single string containing a list of paths separated by colons.
 
-The `driver`, `led` and `animation` sections describe how to create the
-BiblioPixel `Driver`, `LED` or `Animation` object for your project.
+The `driver`, `layout` and `animation` sections describe how to create the
+BiblioPixel `Driver`, `Layout` or `Animation` object for your project.
 
 Each of these has the special `typename` entry: the name of the actual type
 of object that's being constructed.
@@ -61,7 +61,7 @@ These directories are added to `sys.path` before your project runs.
 So the example above corresponds to the following code:
 
     sys.path.append('/development/BiblioPixelAnimations')
-    driver = bibliopixel.drivers.SimPixel.DriverSimPixel(num=12)
-    led = bibliopixel.led.strip.LEDStrip(driver)
+    driver = bibliopixel.drivers.SimPixel.SimPixel(num=12)
+    led = bibliopixel.layout.Strip(driver)
     animation = bibliopixel.animation.tests.StripChannelTest(led)
     led.run(max_steps=5)
