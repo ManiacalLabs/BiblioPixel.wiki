@@ -6,17 +6,17 @@ The image module provides tools for displaying images on a matrix and therefore 
 pip install pillow
 ```
 
-### showImage
-(led, imagePath = "", imageObj = None, offset = (0,0), bgcolor = colors.Off, brightness = 255)
+### show_image
+(led, image_path = "", image_obj = None, offset = (0,0), bgcolor = colors.Off, brightness = 255)
 
 - **led** - An [[Matrix]] instance
-- **imagePath** - A full or relative path to the image to load (PNG, JPEG, or BMP).
-- **imageObj** - A pre-loaded Pillow [Image](https://pillow.readthedocs.org/en/latest/reference/Image.html) instance.
+- **image_path** - A full or relative path to the image to load (PNG, JPEG, or BMP).
+- **image_obj** - A pre-loaded Pillow [Image](https://pillow.readthedocs.org/en/latest/reference/Image.html) instance.
 - **offset** - Placement offset of the top-left corner of the image, in (x,y) coordinate tuple.
 - **bgcolor** - Background color to use for pixels with transparency. Useful if image must be blended against non-black background or if image contains black (off) pixels.
 - **brightness** - Amount to scale image brightness by (0-255)
 
-showImage() will load a static image and display it on the matrix. To decrease load time, the imageObj parameter can be use to pre-load the image into memory before displaying it. All pixels beyond the bounds of the matrix will simply be discarded. No class is needed and it can be called directly, as follows:
+show_image() will load a static image and display it on the matrix. To decrease load time, the imageObj parameter can be use to pre-load the image into memory before displaying it. All pixels beyond the bounds of the matrix will simply be discarded. No class is needed and it can be called directly, as follows:
 
 ```python
 import bibliopixel.image as image
