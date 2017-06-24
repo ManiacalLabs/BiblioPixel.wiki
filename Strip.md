@@ -5,7 +5,7 @@ Strip provides methods to control a single, 1-dimensional LED strip. It inherits
 #### \_\_init\_\_
 (driver, threadedUpdate=False, brightness=255, pixelWidth=1)
 
-- **driver** - A driver class or list of driver classes that inherit from bibliopixel.drivers.drive_base.[[DriverBase]]. See the [[Drivers]] page for more info.
+- **driver** - A driver class or list of driver classes that inherit from bibliopixel.drivers.driver_base.[[DriverBase]]. See the [[Drivers]] page for more info.
 - **threadedUpdate** - Display updates will run in background thread if True. Defaults to False.
 - **brightness** - Default master brightness value, 0-255
 - **pixelWidth** - Sets pixel size scaling. Setting to > 1 will make each "logical" pixel *pixelWidth* LEDs wide and appropriately scale numLEDs to match. For example, pixelWidth=5 means that each call to set() will set that color to a group of 5 pixels.
