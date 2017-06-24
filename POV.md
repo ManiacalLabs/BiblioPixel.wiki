@@ -3,14 +3,14 @@
 POV provides methods to control persistence of vision (POV) displays, which are built from a single, in motion,  strip. It inherits from [[Matrix]] and provides a logical matrix on which to write pixel data, but then displays that data one vertical column at a time onto the  strip. So the display should be built from a strip that contains a number of pixels equal to the vertical height of the desired matrix, while the width is arbitrary and dependent on time and speed. For a great example of a POV display and the usage of this class, check out the [POVStick project](http://maniacallabs.com/2014/11/19/weekend-project-povstick/).  POV actually lives at bibliopixel.led.POV but can be accessed at bibiliopixel.POV for convenience.
 
 #### \_\_init\_\_
-(driver, povHeight, width, rotation = MatrixRotation.ROTATE_0, vert_flip = False, masterBrightness=255)
+(driver, povHeight, width, rotation = Rotation.ROTATE_0, vert_flip = False, masterBrightness=255)
 
 - **driver** - A driver class or list of driver classes that inherit from bibliopixel.drivers.[[DriverBase]]. See the [[Drivers]] page for more info.
 - **povHeight** - height (y-axis) of the POV display. In this case, this must be the actual pixel count of the attached LED strip.
 - **width** - logical width (x-axis) of the matrix. Because the display is actually 1 dimensional, this width only exists in memory and can be however wide the desired width of the virtual display is.
 - **rotation** - Amount to rotate matrix coordinate map by in order for coordinate (0,0) to be the Top-Left corner of the display. See [[Matrix Orientation|Display-Setup#matrix-orientation]] for more details.
 - **vert_flip** - True to flip the matrix coordinate map on the y-axis. See [[Matrix Orientation|Display-Setup#matrix-orientation]] for more details.
-- **masterBrightness** - Default master brightness value, 0-255
+- **brightness** - Default master brightness value, 0-255
 
 All drawing methods from [[Matrix]] are available for use with POV. It does however, overwrite the normal update method. Currently none of the animation classes properly handle POV because there is no way to set how long each frame displays for. Because of this, they will simply display each vertical column as fast as possible. [[BasePOVAnim]] will likely be created in the near future to fix this. For now, the best way to use  POV is to load or generate a single image and then call the update method directly, like this:
 
