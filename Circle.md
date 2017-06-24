@@ -13,9 +13,9 @@ Currently, the only known commercial LED display that is arranged like this is o
 One other use for this, for example, would be on a Christmas tree display. As long as care is taken to arrange the pixels in parallel rings, increasing in size down the tree, it should work quite nicely.
 
 #### \_\_init\_\_
-(driver, rings, rotation, maxAngleDiff=0, threadedUpdate=False, masterBrightness=255)
+(driver, rings, rotation, maxAngleDiff=0, threadedUpdate=False, brightness=255)
 
-- **driver** - A driver class or list of driver classes that inherit from bibliopixel.drivers.[[DriverBase]]. See the [[Drivers]] page for more info.
+- **driver** - A driver class or list of driver classes that inherit from bibliopixel.drivers.driver_base.[[DriverBase]]. See the [[Drivers]] page for more info.
 - **rings** - Array of first and last pixel index in each ring. For example, the ring mapping for the Adafruit display mentioned above is:
 ```python
 rings = [
