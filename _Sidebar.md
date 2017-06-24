@@ -2,6 +2,8 @@
 
 ###### [[Porting from 2.x to 3.x]]
 
+###### [[Change List]]
+
 ###### [[Installation]]
 * [[Display Setup]]
 * [[SPI Setup]]
