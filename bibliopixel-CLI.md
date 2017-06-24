@@ -53,7 +53,7 @@ Flags for `run` and `demo` commands.
 
     -d DRIVER, --driver DRIVER
                           Default driver type if no driver is specified
-    -l LED, --led LED     Default LED class if no LED is specified
+    -l LED, --layout LAYOUT     Default LAYOUT class if no LAYOUT is specified
     -t LEDTYPE, --ledtype LEDTYPE
                           Default LED type if no LED type is specified
     -a ANIMATION, --animation ANIMATION
