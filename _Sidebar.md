@@ -16,8 +16,9 @@
 
 ###### Layouts
 * [[Base Layout|Layout]]
-* [[Matrix]]
 * [[Strip]]
+* [[Matrix]]
+* [[Cube]]
 * [[Circle]]
 * [[POV]]
 * [[Multiple Driver Support]]
