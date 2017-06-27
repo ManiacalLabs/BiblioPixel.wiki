@@ -5,11 +5,11 @@ Serial allows for the control of the [AllPixel](http://maniacallabs.com/AllPixel
 #### \_\_init\_\_
 (type, num, dev="", c_order = ChannelOrder.RGB, SPISpeed = 16, gamma = None, restart_timeout = 3, deviceID = None, hardwareID = "1D50:60AB")
 
-- **type** - Type of LEDs being controlled by the serial hardware. See [LED Types](#led-types) for more info.
+- **ledtype** - Type of LEDs being controlled by the serial hardware. See [LED Types](#led-types) for more info.
 - **num** - Number of pixels to be controlled.
 - **dev** - The name of the COM port to be used. If using the [AllPixel](http://maniacallabs.com/AllPixel) this can be left blank and the port name will be automatically detected.
 - **c_order** - Optional: Channel order used by the attached display. Can be any of the six options in the ChannelOrder class. See [[Channel Order|Display-Setup#channel-order]] for more details.
-- **SPISpeed** - Optional. The SPI speed, in MHz, to use when communicating with SPI-based strips. Valid range; 1-24.
+- **spi_speed** - Optional. The SPI speed, in MHz, to use when communicating with SPI-based strips. Valid range; 1-24.
 - **gamma** - 256 value gamma correction list. The list _MUST_ contain 256 8-bit integer values. Predefined corrections lists can be found in [[bibliopixel.gamma|Gamma-Correction]]
 - **restart_timeout** - Number of seconds to wait after reconfiguration and restarting the device before trying to reconnect. Some systems take longer to re-enumerate the device and, if so, increase this value. However, if a reconfigure is needed and reconnect fails it does not mean the reconfigure failed. Increasing this value is not necessarily needed, but just restarting the script instead.
 - **deviceID** - User-set unique ID of the device to connect to. See [[Device ID]] for more details.
