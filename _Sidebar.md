@@ -11,6 +11,7 @@
 ##### [[How BiblioPixel works]]
 * [[Using BiblioPixel]]
 * BiblioPixel [[Projects]]
+* [[Aliases and defaults]]
 * [The `bibliopixel` CLI](bibliopixel-CLI)
 * [[Project Commands]]
 * [[Demo Command]]
