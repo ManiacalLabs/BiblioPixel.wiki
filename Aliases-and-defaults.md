@@ -1,6 +1,6 @@
 All this can amount to a lot of typing, so BiblioPixel gives you some shortcuts.
 
-## `typename` expansion.
+## Typename expansion.
 
 If you are only specifying a `typename` for a component, then you don't have to specify the entire dictionary, just the name of the class.
 
@@ -29,4 +29,11 @@ Aliases are case insensitive.
 
 There are three command line flags that are used to fill in missing components in your project file - `--driver`, `--layout`, and `--animation`. 
 
+You can either pass in an alias, or for more control, a JSON dictionary, which you will have to quote for your shell:
+
+    bibliopixel --animation=matrix_test
+    bibliopixel --layout='{"typename": "matrix", "width": 12, "height": 12}'
+
 ## The `--ledtype` command line flag.
+
+The [[SPI]] and [[Serial]] drivers require an `"ledtype"` field to identify the hardware type of the LED - see [[LEDTYPE]].  You can use the `--ledtype` flag to enter this value from the command line as either a string or an integer.
