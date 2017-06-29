@@ -36,4 +36,4 @@ You can either pass in an alias, or for more control, a JSON dictionary, which y
 
 ## The `--ledtype` command line flag.
 
-The [[SPI]] and [[Serial]] drivers require an `"ledtype"` field to identify the hardware type of the LED - see [[LEDTYPE]].  You can use the `--ledtype` flag to enter this value from the command line as either a string or an integer.
+The [[SPI]] and [[Serial]] drivers require an `"ledtype"` field to identify the hardware type of the LED - see [LED Types](Serial#led-types).  You can use the `--ledtype` flag to enter this value from the command line as either a string or an integer.
