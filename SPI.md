@@ -9,7 +9,7 @@ Unlike the SPI drivers in BiblioPixel 2, there is a single SPI driver for all LE
 #### `\_\_init\_\_
 (ledtype, num, dev='/dev/spidev0.0', interface='FILE', spi_speed=1, c_order = ChannelOrder.RGB, gamma=gamma.DEFAULT)`
 
-- **ledtype** - Type of LEDs connected. See [[LEDTYPE]].
+- **ledtype** - Type of LEDs connected. See [LED Types](Serial#led-types).
 - **num** - Number of pixels to be controlled.
 - **dev** - The SPI device path to use. See [[SPI Setup]] for more details.
 - **interface** - SPI interface handler to use. See [SPI Interfaces](#spi-interfaces) below for more details.
