@@ -2,6 +2,9 @@
 
 Serial allows for the control of the [AllPixel](http://maniacallabs.com/AllPixel) or any other serial device that implements the same [protocol](#protocol).
 
+`pyserial` is required. Install with `pip install pyserial --upgrade`. If you are running on a Raspberry Pi, pyserial is already installed but it's too old and owned by the OS. To upgrade, use `sudo pip install pyserial --upgrade --ignore-installed'
+
+
 #### \_\_init\_\_
 (type, num, dev="", c_order = ChannelOrder.RGB, SPISpeed = 16, gamma = None, restart_timeout = 3, deviceID = None, hardwareID = "1D50:60AB")
 
