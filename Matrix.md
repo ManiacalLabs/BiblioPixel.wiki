@@ -3,7 +3,7 @@
 Matrix provides methods to control a matrix of pixels, currently with the assumption that the matrix is built from a single, continuous run of 1-dimensional LED strips. See [[Coordinate Mapping|Display-Setup#coordinate-mapping]] for more details. It inherits from [[Layout]] and provides all of its public methods and properties.  Matrix actually lives at bibliopixel.layout.Matrix but can be accessed at bibiliopixel.Matrix for convenience.
 
 #### \_\_init\_\_
-(driver, width = 0, height = 0, coordMap = None, rotation = MatrixRotation.ROTATE_0, vert_flip = False, serpentine = True, threadedUpdate = False, masterBrightness=255, pixelSize=(1,1))
+(driver, width = 0, height = 0, coordMap = None, rotation = MatrixRotation.ROTATE_0, vert_flip = False, serpentine = True, threadedUpdate = False, brightness=255, pixelSize=(1,1))
 
 - **driver** - A driver class or list of driver classes that inherit from bibliopixel.drivers.driver_base.[[DriverBase]]. See the [[Drivers]] page for more info.
 - **width** - width (x-axis) of the matrix. If width *and* height are omitted, it will try to calculate the value from [[driver.numLEDs|DriverBase#numleds]] by assuming it is perfectly square.
