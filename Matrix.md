@@ -13,7 +13,7 @@ Matrix provides methods to control a matrix of pixels, currently with the assump
 - **vert_flip** - True to flip the matrix coordinate map on the y-axis. See [[Matrix Orientation|Display-Setup#matrix-orientation]] for more details.
 - **serpentine** - If True, the [[coordinate map|Display-Setup#coordinate-mapping]] with follow a serpentine patter. Otherwise, each row index will restart at the left side of the matrix.
 - **threadedUpdate** - Display updates will run in background thread if True. Defaults to False.
-- **masterBrightness** - Default master brightness value, 0-255
+- **brightness** - Default master brightness value, 0-255
 - **pixelSize** - Sets pixel scaling size. For example, if set to (3,3) each call to set() will set a 3x3 LED grid.
 
 #### set
