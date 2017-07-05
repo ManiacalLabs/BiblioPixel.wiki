@@ -69,14 +69,13 @@ So the example above corresponds to the following code:
 Projects with multiple drivers.
 ----
 
-An advanced project might have multiple drivers. The project would have a separate `drivers` section, which is just a list of `driver` descriptions as described above.
+An advanced project might need multiple drivers. This is accomplished with a separate `drivers` section, which is just a list of `driver` descriptions as described above.
 
 As a convenience, if both the `driver` and `drivers` sections are filled in, then the `driver` value is used as a set of default values for each driver in `drivers`.  This avoids duplication in the common case where there are multiple drivers which only differ a bit.
 
 Examples:
 
-Here's a project which has multiple drivers.
-
+Here's a project which has multiple `drivers` and no `driver` section: 
 
     {
         "drivers": [
