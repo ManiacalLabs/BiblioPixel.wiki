@@ -6,8 +6,7 @@ SPI() is for controlling anything that can utilize the SPI interface available o
 
 Unlike the SPI drivers in BiblioPixel 2, there is a single SPI driver for all LED types.
 
-#### `\_\_init\_\_
-(ledtype, num, dev='/dev/spidev0.0', interface='FILE', spi_speed=1, c_order = ChannelOrder.RGB, gamma=gamma.DEFAULT)`
+#### `\_\_init\_\_(ledtype, num, dev='/dev/spidev0.0', interface='FILE', spi_speed=1, c_order = ChannelOrder.RGB, gamma=gamma.DEFAULT)`
 
 - **ledtype** - Type of LEDs connected. See [LED Types](Serial#led-types).
 - **num** - Number of pixels to be controlled.
