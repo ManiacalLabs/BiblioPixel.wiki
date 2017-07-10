@@ -17,7 +17,7 @@ Unlike the SPI drivers in BiblioPixel 2, there is a single SPI driver for all LE
 - **gamma** - Optional: Set [[Gamma Correction]] for the output. The correct default gamma will automatically be chosen for each LED type if this value is not passed. Only use to override.
 
 
-### Communicating with SPI
+### SPI interfaces
 
 There are three different ways that BiblioPixel can communicate with SPI.
 
