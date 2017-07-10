@@ -18,12 +18,12 @@ Unlike the SPI drivers in BiblioPixel 2, there is a single SPI driver for all LE
 - **gamma** - Optional: Set [[Gamma Correction]] for the output. The correct default gamma will automatically be chosen for each LED type if this value is not passed. Only use to override.
 
 
-### SPI Interfaces
+### Communicating with SPI
 
-There are 3 different interfaces to SPI devices available:
+There are three different ways that BiblioPixel can communicate with SPI.
 
-- **FILE** - This default interface just accesses the SPI port as a file. It is the slowest but requires no extra dependencies and works for a low number of pixels with all but the WS281X.
-
-- **PYDEV** - Uses the [python-spidev](https://pypi.python.org/pypi/spidev) library to access the SPI port. It works very well on the Raspberry Pi and is the recommended interface.
+- **FILE** - This is the default interface: it accesses the SPI port as a Unix-style file. This mechanism requires no external dependencies, so it's suitable for any machine, and it's the fastest - but the drawback are that you cannot set the SPI speed, and you cannot control either WS281X or WS2801 strips.
 
 - **PERIPHERY** - Uses the [python-periphery](https://github.com/vsergeev/python-periphery) pure python library to access the SPI port via low level system calls. This interface has greater support for non-Pi devices like the BeagleBone or Orange Pi.
+
+- **PYDEV** - Uses the [python-spidev](https://pypi.python.org/pypi/spidev) library to access the SPI port. This is the official Raspberry Pi driver but is now old and not recommended unless you can't use any of the others.
