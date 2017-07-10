@@ -21,7 +21,7 @@ Unlike the SPI drivers in BiblioPixel 2, there is a single SPI driver for all LE
 
 There are three different ways that BiblioPixel can communicate with SPI.
 
-- **FILE** - This is the default interface: it accesses the SPI port as a Unix-style file. This mechanism requires no external dependencies, so it's suitable for any machine, and it's the fastest - but you cannot set the SPI speed, and you cannot control either WS281X or WS2801 strips.
+- **FILE** - This is the default interface: it accesses the SPI port as a Unix-style file. This mechanism requires no external dependencies, so it's suitable for any machine - but you cannot set the SPI speed, and you cannot control WS281X at all strips as a result.
 
 - **PERIPHERY** - Uses the [python-periphery](https://github.com/vsergeev/python-periphery) pure python library to access the SPI port via low level system calls. This interface has greater support for non-Pi devices like the BeagleBone or Orange Pi.
 
@@ -29,9 +29,7 @@ There are three different ways that BiblioPixel can communicate with SPI.
 
 ### Notes
 
-FILE seems to be the fastest because there's only 1 syscall per message, and that is written into a file without extra function calls.
-
-All three interfaces drivers use the *nix interface for spi: /dev/spidevX.Y, so they send data at exactly the same speed (which may changed by the speed of the bus).
+All three interfaces drivers use the same mechanism under the hood to speak to SPI: a Unix-style file handle at /dev/spidevX.Y.
 
 WS281X: There's a limit [what is that limit?] to the number of LEDs on this strip in all these 3 implementations: it is a result of the spi abuse [what is that?]. 
 
