@@ -34,8 +34,8 @@ FILE seems to be the fastest because there's only 1 syscall per message, and tha
 
 All three interfaces drivers use the *nix interface for spi: /dev/spidevX.Y, so they send data at exactly the same speed (which may changed by the speed of the bus).
 
-WS281X: There's a limit (what is that limit?) to the number of LEDs on this strip in all these 3 implementations: it is a result of the spi abuse (what is that). 
+WS281X: There's a limit [what is that limit?] to the number of LEDs on this strip in all these 3 implementations: it is a result of the spi abuse [what is that?]. 
 
-Currently no workaround exist for that and the PIWS281x driver should be recommended on RPis (link to where to get that driver?  Is there such a driver for non-RPs?)
+Currently no workaround exist for that and the PIWS281x driver should be recommended on RPis [link to where to get that driver?  Is there such a driver for non-RPs?]
 
 WS2801: only works at 1MHz SPI speed.
