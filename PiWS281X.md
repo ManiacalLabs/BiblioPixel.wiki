@@ -2,7 +2,7 @@
 
 ## Installation
 
-PiWS281X requires the installation of the [rpi_ws281x] library which includes a C module and Python wrapper. There is currently no pip install available, but it can be installed with a few commands.
+PiWS281X requires the installation of the [rpi_ws281x](https://github.com/jgarff/rpi_ws281x) library which includes a C module and Python wrapper. There is currently no pip install available, but it can be installed with a few commands.
 
 ```
 git clone https://github.com/jgarff/rpi_ws281x.git
