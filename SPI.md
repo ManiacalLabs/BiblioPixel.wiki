@@ -29,10 +29,6 @@ There are three different ways that BiblioPixel can communicate with SPI.
 
 ### Notes
 
-All three interfaces drivers use the same mechanism under the hood to speak to SPI: a Unix-style file handle at /dev/spidevX.Y.
-
-WS281X: There's a limit [what is that limit?] to the number of LEDs on this strip in all these 3 implementations: it is a result of the spi abuse [what is that?]. 
-
-Currently no workaround exist for that and the PIWS281x driver should be recommended on RPis [link to where to get that driver?  Is there such a driver for non-RPs?]
-
-WS2801: only works at 1MHz SPI speed.
+- All three interfaces drivers use the same mechanism under the hood to speak to SPI: a Unix-style file handle at /dev/spidevX.Y.
+- WS281X: WS281X only works with PERIPHERY and PYDEV and is limited to 455 pixels max. If you need more pixels than that and are using a Raspberry Pi, use the [[PiWS281X]] driver. Otherwise, we recommend the [AllPixel](http://maniacallabs.com/AllPixel).
+- WS2801 only works at 1MHz SPI speed.
