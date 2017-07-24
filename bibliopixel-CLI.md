@@ -33,7 +33,11 @@ You can load Python libraries dynamically from disk or public git repositories -
 Command line flags for `bibliopixel`
 ---
 
-Flags for all commands:
+All the flags for the `bibliopixel` command have to come at the end of the command line - like this:
+
+     bibliopixel demo  bloom --loglevel=info --numpy --verbose
+
+Common flags for all commands:
 
     -h, --help            show this help message and exit
     --loglevel {debug,info,warning,error,critical}
