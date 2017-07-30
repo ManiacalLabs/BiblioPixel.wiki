@@ -91,7 +91,7 @@ Callable from [[Strip]] and [[Matrix]]. Total byte count in the display buffer. 
 
 Callable from [[Strip]] and [[Matrix]]. The last valid pixel index accepted by methods like [_set_base](#_set_basepixel-color)
 
-#### `buffer
+#### `buffer`
 
 Callable from [[Strip]] and [[Matrix]]. The current display buffer, in the format [R0, G0, B0, R1, G1, B1, ...]. \*Use caution. It is not recommended to modify this directly. Use [setBuffer](#setbufferbuf) instead.
 
