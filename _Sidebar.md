@@ -13,7 +13,7 @@
 * BiblioPixel [[Projects]]
 * [[Aliases and defaults]]
 * [The `bibliopixel` CLI](bibliopixel-CLI)
-* [[Configuring Your AllPixel or Serial Device]]
+* [[Serial Device Commands]]
 * [[Project Commands]]
 * [[Demo Command]]
 * [[Hardware Commands]]
