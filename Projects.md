@@ -81,7 +81,6 @@ Here's a project which has multiple `drivers` and no `driver` section:
         "drivers": [
             {
                 "typename": "serial",
-                "num": 32,
                 "width": 32,
                 "height": 32,
                 "ledtype": "LPD8806",
@@ -89,7 +88,6 @@ Here's a project which has multiple `drivers` and no `driver` section:
             },
             {
                 "typename": "serial",
-                "num": 32,
                 "width": 32,
                 "height": 32,
                 "ledtype": "LPD8806",
@@ -97,7 +95,6 @@ Here's a project which has multiple `drivers` and no `driver` section:
             },
             {
                 "typename": "serial",
-                "num": 32,
                 "width": 32,
                 "height": 32,
                 "ledtype": "LPD8806",
@@ -114,7 +111,6 @@ Here's the same project written using the `"driver"` component to reduce duplica
     {
         "driver": {
             "typename": "serial",
-            "num": 32,
             "width": 32,
             "height": 32,
             "ledtype": "LPD8806"
