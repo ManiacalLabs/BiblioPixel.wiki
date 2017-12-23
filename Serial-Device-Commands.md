@@ -13,7 +13,7 @@ This command will allow you to set the device ID on your device. Doing so allows
 
 Run this command as follows:
 
-`bibliopixel devices`
+`bp devices`
 
 You will be greeted with the following process:
 
@@ -38,7 +38,7 @@ This command will walk you through the setup options for your AllPixel compatibl
 
 Run this command as follows:
 
-`bibliopixel all_pixel`
+`bp all_pixel`
 
 Once run and as long as you have a single AllPixel compatible device connected, you will be greeting with the following process:
 
