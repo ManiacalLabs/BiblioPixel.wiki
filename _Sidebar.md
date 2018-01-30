@@ -11,6 +11,7 @@
 ##### [[How BiblioPixel works]]
 * [[Using BiblioPixel]]
 * BiblioPixel [[Projects]]
+* [[Project Sections]]
 * [[Aliases and defaults]]
 * [The `bibliopixel` CLI](bibliopixel-CLI)
 * [[Serial Device Commands]]
