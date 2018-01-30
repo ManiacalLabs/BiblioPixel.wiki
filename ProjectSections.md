@@ -1,5 +1,7 @@
 There are four more project sections that we haven't covered yet:
 
+---
+
 `aliases`: a dictionary of aliases, shorthands to avoid repetitive typing
 
 Often, you have a lot of animations coming from the same directory or even the same module.  You'd like to avoid a lot of typing - to make reading easier, editing easier too.
@@ -28,13 +30,12 @@ gives you three subanimations with types
     myproject.animations.strip.Big.Big
     myproject.animations.strip.Big.Bigger
 
-`path`: a list of directories to add to the PYTHONPATH
+---
 
-The `path` section is either a list of directories to be added to `sys.path`,
-or it's a single string, which is a list of directories joined by `:`.  
-These directories are added to your Python `sys.path` before your project runs.  
+dimensions: the layout of your LEDs in 1, 2 or 3 dimensions
 
-This is useful if parts of your project are on different parts of your filesystem.
+
+---
 
 `numbers`: whether and how to use fast numpy arithmetic
 
@@ -53,10 +54,15 @@ or from the command line,
 It doesn't have to be float - we can actually use any sort of numbers you like from [this long list](https://docs.scipy.org/doc/numpy/user/basics.types.html) and probably get reasonable results, but we're really only testing with `float` because it hits a lot of sweet spots.
 
 
-dimensions: the layout of your LEDs in 1, 2 or 3 dimensions
+---
 
+`path`: a list of directories to add to the PYTHONPATH
 
-    sys.path.append('/development/BiblioPixelAnimations')
+The `path` section is either a list of directories to be added to `sys.path`,
+or it's a single string, which is a list of directories joined by `:`.  
+These directories are added to your Python `sys.path` before your project runs.  
+
+This is useful if parts of your project are on different parts of your filesystem.
 
 
 
