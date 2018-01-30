@@ -66,4 +66,4 @@ So the example above corresponds to the following code:
     animation = bibliopixel.animation.tests.StripChannelTest(led)
     led.run(max_steps=5)
 
-See [[MultipleDriverProjects]]
+See also: [[MultipleDriverProjects]]
