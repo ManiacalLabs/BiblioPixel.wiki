@@ -32,18 +32,24 @@ gives you three subanimations with types
 
 ---
 
-dimensions: the layout of your LEDs in 1, 2 or 3 dimensions
+`dimensions`: the layout of your LEDs in 1, 2 or 3 dimensions
 
+You can set `dimensions` in your project file or from the command line as `--dimensions=` or `--dim=`.  If you set `--dim` you don't need to set a layout.
+
+It's great if you're experimenting with different configurations of the same animation.
+
+If you have a strip, you can use `bp proj.json --dim=100`; for a matrix, `bp proj.json --dim=160,160`; 
+for a cube, `bp proj.json --dim=8,8,8`; 
 
 ---
 
 `numbers`: whether and how to use fast numpy arithmetic
 
-BiblioPixel was originally written using plain Python but now has the option of using [numpy](http://www.numpy.org/) arithmetic for color lists.  If you want to use numpy, first install it:
+BiblioPixel was originally written using plain Python but now has the option of using [numpy](http://www.numpy.org/) arithmetic for color lists.  If you want to use numpy, first install the package:
 
     pip install numpy
 
-and then in your project, set 
+(you only ever need to do that once) and then in your project, set 
 
     "numbers": "float" 
 
@@ -52,7 +58,6 @@ or from the command line,
     bp your-project-name.json -n float  
 
 It doesn't have to be float - we can actually use any sort of numbers you like from [this long list](https://docs.scipy.org/doc/numpy/user/basics.types.html) and probably get reasonable results, but we're really only testing with `float` because it hits a lot of sweet spots.
-
 
 ---
 
