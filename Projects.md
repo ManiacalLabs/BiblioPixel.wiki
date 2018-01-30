@@ -62,6 +62,6 @@ So the example above corresponds to the following old-style code:
     animation = bibliopixel.animation.tests.StripChannelTest(led)
     led.run(max_steps=5)
 
-NEXT: [[Project-Sections]]
+NEXT: [[Project Sections]]
 
 see also: [[MultipleDriverProjects]]
