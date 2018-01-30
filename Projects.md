@@ -10,14 +10,11 @@ Example of a project file.
 
     {
         "driver": {
-            "typename": "bibliopixel.drivers.SimPixel.DriverSimPixel",
+            "typename": "simpixel",
             "num": 12
         },
 
-        "layout": {
-            "typename": "bibliopixel.layout.strip.Strip"
-        },
-
+        "layout": "strip"
         "animation": {
             "typename": "bibliopixel.animation.tests.StripChannelTest"
         },
@@ -32,13 +29,16 @@ Example of a project file.
 Details
 ----
 
-A project is a JSON object with five named sections.
+A project is a JSON object with many named sections.  Most of them you won't have to fill in until you need to do something fancy.
 
-  * `driver`: identifies the hardware driving the LED and its characteristics.
-  * `layout`: represents the geometric layout of the LEDs in one or more drivers.
-  * `animation`: a program that changes the LEDs over time.
-  * `run`: time settings for the animation.
+  * `driver`: identifies the hardware driving the LED and its characteristics
+  * `layout`: represents the geometric layout of the LEDs in one or more drivers
+  * `animation`: the function that animates the LEDs over time
+  * `run`: a collection time settings for the animation
   * `path`: a list of directories to add to the PYTHONPATH
+  * `numbers`: whether and how to use fast numpy arithmetic
+  * `aliases`: a dictionary of aliases, shorthands to avoid repetitive typing
+  * `dimensions`: the layout of your LEDs in 1, 2 or 3 dimensions 
 
 `driver`, `layout`, `animation`, and `run` are JSON objects. `path` is either a list of strings, or a single string containing a list of paths separated by colons.
 
@@ -69,7 +69,7 @@ So the example above corresponds to the following code:
 Projects with multiple drivers.
 ----
 
-An advanced project might need multiple drivers. This is accomplished with a separate `drivers` section, which is just a list of `driver` descriptions as described above.
+An advanced project might need multiple drivers. This is accomplished with a separate `drivers` section, which is just a list of `driver` sections as above.
 
 As a convenience, if both the `driver` and `drivers` sections are filled in, then the `driver` value is used as a set of default values for each driver in `drivers`.  This avoids duplication in the common case where there are multiple drivers which only differ a bit.
 
