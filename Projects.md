@@ -40,7 +40,8 @@ A project is a JSON object with many named sections.  Most of them you won't hav
   * `aliases`: a dictionary of aliases, shorthands to avoid repetitive typing
   * `dimensions`: the layout of your LEDs in 1, 2 or 3 dimensions 
 
-`driver`, `layout`, `animation`, and `run` are JSON objects. `path` is either a list of strings, or a single string containing a list of paths separated by colons.
+On this page, we're only going to look at the first four sections, JSON objects named
+`driver`, `layout`, `animation`, and `run` - the rest are described in [[ProjectSections]].
 
 The `driver`, `layout` and `animation` sections describe how to create the
 BiblioPixel `Driver`, `Layout` or `Animation` object for your project.
@@ -54,13 +55,8 @@ type.
 The `run` section's entries are used to call the `run()` method on the
 `Animation`.
 
-The `path` section is either a list of directories to be added to `sys.path`,
-or it's a single string, which is a list of directories joined by `:`.  
-These directories are added to `sys.path` before your project runs.
+So the example above corresponds to the following old-style code:
 
-So the example above corresponds to the following code:
-
-    sys.path.append('/development/BiblioPixelAnimations')
     driver = bibliopixel.drivers.SimPixel.SimPixel(num=12)
     led = bibliopixel.layout.Strip(driver)
     animation = bibliopixel.animation.tests.StripChannelTest(led)
