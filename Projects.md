@@ -41,7 +41,7 @@ A project is a JSON object with many named sections.  Most of them you won't hav
   * `dimensions`: the layout of your LEDs in 1, 2 or 3 dimensions 
 
 On this page, we're only going to look at the first four sections, JSON objects named
-`driver`, `layout`, `animation`, and `run` - the rest are described in [[ProjectSections]].
+`driver`, `layout`, `animation`, and `run` - the rest are described in [[Project-Sections]].
 
 The `driver`, `layout` and `animation` sections describe how to create the
 BiblioPixel `Driver`, `Layout` or `Animation` object for your project.
@@ -62,6 +62,6 @@ So the example above corresponds to the following old-style code:
     animation = bibliopixel.animation.tests.StripChannelTest(led)
     led.run(max_steps=5)
 
-NEXT: [[ProjectSections]]
+NEXT: [[Project-Sections]]
 
 see also: [[MultipleDriverProjects]]
