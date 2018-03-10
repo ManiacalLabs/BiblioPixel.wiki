@@ -184,7 +184,7 @@ The last step is to check that the color channel order is correct (if supported 
 For [[Matrix]] run the following test code.
 
 ```python
-from bibliopixel.led import *
+from bibliopixel.layout import *
 from bibliopixel.animation import MatrixCalibrationTest
 from bibliopixel.drivers.LPD8806 import *
 
@@ -204,7 +204,7 @@ It should display something like this:
 For [[Strip]] run the following test code.
 
 ```python
-from bibliopixel.led import *
+from bibliopixel.layout import *
 from bibliopixel.animation import StripChannelTest
 from bibliopixel.drivers.LPD8806 import *
 
