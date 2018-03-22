@@ -7,7 +7,7 @@ ing BiblioPixel via pip will now fail on Python 2 unless you use ```pip install 
 
 #### Base LED handlers
 
-In BiblioPixel 2.x you could choose from `LEDStrip`, `LEDMatrix`, `LEDPOV`, and `LEDCircle`. In BiblioPixel 3.0 we've dropped the `LED` part and you can import the following from `bibliopixel.led`:
+In BiblioPixel 2.x you could choose from `LEDStrip`, `LEDMatrix`, `LEDPOV`, and `LEDCircle`. In BiblioPixel 3.0 we've dropped the `LED` part and you can import the following from `bibliopixel.layout`:
 
 - `Strip`
 - `Matrix`
