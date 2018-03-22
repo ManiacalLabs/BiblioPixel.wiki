@@ -17,9 +17,9 @@ For more information on using the animation classes, see [[Writing an Animation]
 BaseAnimation serves as the basis for [BaseStripAnim](#class-basestripanim) and [BaseMatrixAnim](#class-basematrixanim) and should not be inherited from directly. It simply provides any code that is shared between [BaseStripAnim](#class-basestripanim) and [BaseMatrixAnim](#class-basematrixanim).
 
 #### \_\_init\_\_
-(led)
+(layout)
 
-- **led** - An instance of [[Matrix]] or [[Strip]]
+- **layout** - An instance of [[Matrix]] or [[Strip]]
 
 
 #### preRun
