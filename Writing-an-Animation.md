@@ -6,17 +6,17 @@ For example, the following strip animation class:
 
 ```python
 class StripTest(BaseStripAnim):
-    def __init__(self, led, start=0, end=-1):
+    def __init__(self, layout, start=0, end=-1):
         #The base class MUST be initialized by calling super like this
-        super(StripTest, self).__init__(led, start, end)
+        super(StripTest, self).__init__(layout, start, end)
         #Create a color array to use in the animation
         self._colors = [colors.Red, colors.Orange, colors.Yellow, colors.Green, colors.Blue, colors.Indigo]
 
-    def step(self, amt = 1):
+    def step(self, amt=1):
         #Fill the strip, with each sucessive color
-        for i in range(self._led.numLEDs):
-            self._led.set(i, self._colors[(self._step + i) % len(self._colors)])
-        #Increment the internal step by the given amount
+        for i in range(self.layout.numLEDs):
+            self.layout.set(i, self.color_list[(self._step + i) % len(self._colors)])
+        # Increment the internal step by the given amount
         self._step += amt
 ```
 
@@ -28,22 +28,23 @@ Creating a matrix animation is not much different:
 
 ```python
 class MatrixTest(BaseMatrixAnim):
-    def __init__(self, led):
+    def __init__(self, ledlayout:
         #The base class MUST be initialized by calling super like this
-        super(MatrixTest, self).__init__(led)
+        super(MatrixTest, self).__init__(layout)
         #Create a color array to use in the animation
-        self._colors = [colors.Red, colors.Orange, colors.Yellow, colors.Green, colors.Blue, colors.Indigo]
+        self.color_list = [colors.Red, colors.Orange, colors.Yellow, colors.Green, colors.Blue, colors.Indigo]
 
     def step(self, amt = 1):
         #Fill the strip, with each sucessive color
-        for i in range(self._led.numLEDs):
-            self._led.drawRect(-1, -1, i+1, i+1, self._colors[(self._step + i) % len(self._colors)])
-        #Increment the internal step by the given amount
+        for i in range(self.layout.numLEDs):
+            self.layout.drawRect(-1, -1, i + 1, i + 1, 
+                                 self._colors[(self._step + i) % len(self._colors)])
+        # Increment the internal step by the given amount
         self._step += amt
 ```
 
 [[img/matrix_test.gif]]
 
-As you can see, the basics are no different other than [[self._led|Animations#_led]] is an [[Matrix]] instance instead of [[Strip]], so matrix functions like [[drawRect|Matrix#drawrectx-y-w-h-color]] are available for use.
+As you can see, the basics are no different other than [[self.layout|Animations#layout]] is an [[Matrix]] instance instead of [[Strip]], so matrix functions like [[drawRect|Matrix#drawrectx-y-w-h-color]] are available for use.
 
 The [[update()|Layout#update]] method of [[Layout]] _**must not**_ be called from inside the [[step()|Animations#stepamt--1]] method as it will automatically be called by [[run()|Animations#runamt--1-fpsnone-sleepnone-max_steps--0-untilcomplete--false-max_cycles--0]].
