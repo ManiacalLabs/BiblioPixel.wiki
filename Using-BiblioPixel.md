@@ -1,4 +1,4 @@
-There was only one way to use BiblioPixel before 3.0: you wrote a Python program which created a `Device`, an `LED` and one or more `Animations` and then run those animations.
+There was only one way to use BiblioPixel before 3.0: you wrote a Python program which created a `Device`, an `LED` (now called a `Layout`) and one or more `Animations` and then run those animations.
 
 BiblioPixel 3.0 introduces _Projects_, which do the same thing in data, so you can run BiblioPixel without ever writing Python programs.
 
