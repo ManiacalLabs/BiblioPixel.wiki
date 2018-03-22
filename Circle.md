@@ -1,6 +1,6 @@
 # class _bibliopixel.Circle_
 
-Circle provides methods to control pixels arranged in concentric circles. It inherits from [[LEDBase]] and provides all of its public methods and properties.  Circle actually lives at bibliopixel.led.Strip but can be accessed at bibiliopixel.Circle for convenience.
+Circle provides methods to control pixels arranged in concentric circles. It inherits from [[Layout]] and provides all of its public methods and properties.  Circle actually lives at bibliopixel.led.Strip but can be accessed at bibiliopixel.Circle for convenience.
 
 Unlike [[Strip]] or [[Matrix]], the pixels on a circular display are *not* accessed by index or (x,y) coordinate. Instead, a [polar coordinate](http://en.wikipedia.org/wiki/Polar_coordinate_system) system is used. While it may seem odd at first, it's much easy to specify the pixels by:
 
