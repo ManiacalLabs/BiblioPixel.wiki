@@ -39,7 +39,7 @@ The docs will automatically be build by ReadTheDocs.org in the long term and wil
 
 To build the documents, locally, however there are two main methods. In either way, the results will be available at `./doc/_build/html/index.html`
 
-First, you can run `./gen_docs.sh` from the root of the repo. Which will automatically create the `bp` command doc file and then generate the HTML output to the path listed above.
+First, you can run `scripts/gen_docs.sh` from the root of the repo, which will automatically create the `bp` command doc file and then generate the HTML output to the path listed above.
 
 For continued docs updating, however, the automatic re-generation feature of sphinx is much easier and can be done as follows:
 ```
