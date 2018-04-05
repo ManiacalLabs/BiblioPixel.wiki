@@ -1,4 +1,4 @@
-BiblioPixel has three key data structures:  `Driver`, `LED` and `Animation`.
+BiblioPixel has three key data structures:  `Driver`, `Layout` and `Animation`.
 
 * A `Driver` communicates with the actual lights or software visualizations.
 
