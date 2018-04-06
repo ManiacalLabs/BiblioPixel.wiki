@@ -113,7 +113,7 @@ To help through figuring out any needed rotation or flip, the MatrixOrientationT
 ```python
 from bibliopixel.layout import *
 from bibliopixel.animation import MatrixCalibrationTest
-from bibliopixel.drivers.LPD8806 import *
+from bibliopixel.drivers.SPI.LPD8806 import *
 from bibliopixel.layout import Rotation
 
 #create driver for a 12x12 grid, use the size of your display
@@ -186,7 +186,7 @@ For [[Matrix]] run the following test code.
 ```python
 from bibliopixel.layout import *
 from bibliopixel.animation import MatrixCalibrationTest
-from bibliopixel.drivers.LPD8806 import *
+from bibliopixel.drivers.SPI.LPD8806 import *
 
 #create driver for a 12x12 grid, use the size of your display
 driver = LPD8806(12*12)
@@ -206,7 +206,7 @@ For [[Strip]] run the following test code.
 ```python
 from bibliopixel.layout import *
 from bibliopixel.animation import StripChannelTest
-from bibliopixel.drivers.LPD8806 import *
+from bibliopixel.drivers.SPI.LPD8806 import *
 
 #create driver for a 12 pixels
 driver = LPD8806(12)
