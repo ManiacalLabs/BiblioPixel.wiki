@@ -1,3 +1,13 @@
+NEW DOCUMENTATION IS HERE!!!!
+
+https://maniacallabs.github.io/BiblioPixel/
+
+
+----------------------
+
+The remainder is just for historical purposes.
+
+
 #### Still using BiblioPixel 2?
 First of all... why? BiblioPixel 3 is better than ever!
 But if you must, you'll find the documentation over at the [BiblioPixel v2.x Wiki](https://github.com/ManiacalLabs/BiblioPixel2/wiki)
