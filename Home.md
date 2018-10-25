@@ -2,10 +2,17 @@ NEW DOCUMENTATION IS HERE!!!!
 
 https://maniacallabs.github.io/BiblioPixel/
 
+Below this line is just for historical purposes.
+
 
 ----------------------
+----------------------
+----------------------
+----------------------
+----------------------
+----------------------
 
-The remainder is just for historical purposes.
+
 
 
 #### Still using BiblioPixel 2?
